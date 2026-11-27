@@ -3,10 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sertan Çubukcu — Hâl Tercümesi Belgesi</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>Sertan Çubukcu Hâl Tercümesi</title>
   <style>
     @page {
       size: A4 portrait;
@@ -16,282 +13,163 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      font-family: 'Times New Roman', Times, serif !important;
     }
     html, body {
-      background: #0f172a;
-      color: #1e293b;
-      font-family: 'EB Garamond', Georgia, 'Times New Roman', serif;
-      font-size: 11pt;
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
+      background: #f1f5f9;
+      color: #000000;
+      font-family: 'Times New Roman', Times, serif !important;
+      font-size: 12pt !important;
+      line-height: 1.5;
     }
     a {
-      color: #1d4ed8 !important;
+      color: #0044cc !important;
       text-decoration: underline;
       cursor: pointer;
       pointer-events: auto;
     }
     a:hover {
-      color: #0369a1 !important;
+      color: #002288 !important;
     }
 
-    /* Top Floating Toolbar (Screen only) */
+    /* Screen Floating Toolbar */
     .doc-toolbar {
       position: sticky;
       top: 0;
       z-index: 1000;
-      background: rgba(15, 23, 42, 0.95);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 12px 24px;
+      background: #1e293b;
+      border-bottom: 1px solid #334155;
+      padding: 10px 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
-      font-family: 'Inter', sans-serif;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
     }
-    .toolbar-left {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-    .toolbar-right {
+    .toolbar-left, .toolbar-right {
       display: flex;
       align-items: center;
       gap: 12px;
     }
-    .btn-back {
+    .btn-toolbar {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(255, 255, 255, 0.08);
-      color: #f8fafc !important;
-      text-decoration: none;
-      padding: 8px 16px;
-      border-radius: 6px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      transition: all 0.2s;
-    }
-    .btn-back:hover {
-      background: rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.1);
       color: #ffffff !important;
-      border-color: rgba(255, 255, 255, 0.3);
+      text-decoration: none;
+      padding: 6px 14px;
+      border-radius: 4px;
+      font-size: 11pt !important;
+      font-weight: bold;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-toolbar:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+    .btn-print-main {
+      background: #0284c7;
+      border-color: #38bdf8;
+    }
+    .btn-print-main:hover {
+      background: #0369a1;
     }
     .toolbar-title {
-      color: #e2e8f0;
-      font-size: 0.92rem;
-      font-weight: 600;
-    }
-    .btn-print {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: linear-gradient(135deg, #0284c7, #2563eb);
-      color: #ffffff !important;
-      text-decoration: none;
-      padding: 8px 20px;
-      border-radius: 6px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      border: none;
-      cursor: pointer;
-      box-shadow: 0 2px 10px rgba(37, 99, 235, 0.4);
-      transition: all 0.2s;
-    }
-    .btn-print:hover {
-      background: linear-gradient(135deg, #0369a1, #1d4ed8);
-      transform: translateY(-1px);
-      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.5);
-    }
-    .btn-lang {
-      background: rgba(255, 255, 255, 0.08);
-      color: #cbd5e1 !important;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      padding: 8px 14px;
-      border-radius: 6px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .btn-lang:hover {
-      background: rgba(255, 255, 255, 0.16);
-      color: #ffffff !important;
+      color: #ffffff;
+      font-size: 12pt !important;
+      font-weight: bold;
     }
 
-    /* Document Sheet (Paper container) */
+    /* Paper Container */
     .doc-page-wrapper {
       max-width: 210mm;
-      margin: 28px auto 60px auto;
-      padding: 0 16px;
+      margin: 24px auto 60px auto;
+      padding: 0 12px;
     }
     .doc-sheet {
       background: #ffffff;
-      color: #1e293b;
-      padding: 22mm 20mm;
-      border-radius: 4px;
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
-      border: 1px solid #cbd5e1;
-      position: relative;
+      color: #000000;
+      padding: 18mm 18mm;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+      border: 1px solid #d1d5db;
     }
 
-    /* Official Seal Header */
-    .official-header {
+    /* Header: Single Line Bold Title */
+    .doc-main-header {
       text-align: center;
-      border-bottom: 2px solid #0f172a;
-      padding-bottom: 16px;
-      margin-bottom: 22px;
-      position: relative;
+      border-bottom: 2px solid #000000;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
     }
-    .official-header::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: -4px;
-      height: 1px;
-      background: #0f172a;
+    .doc-main-header h1 {
+      font-size: 16pt !important;
+      font-weight: bold !important;
+      color: #000000 !important;
+      margin: 0 0 8px 0;
+      white-space: nowrap;
+      letter-spacing: 0.5px;
     }
-    .official-republic {
-      font-family: 'Cinzel', serif;
-      font-size: 10pt;
-      font-weight: 700;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      color: #475569;
-      margin-bottom: 4px;
-    }
-    .official-name {
-      font-family: 'Cinzel', serif;
-      font-size: 22pt;
-      font-weight: 800;
-      letter-spacing: 1.5px;
-      color: #0f172a;
-      text-transform: uppercase;
-      margin-bottom: 4px;
-      line-height: 1.2;
-    }
-    .official-doc-title {
-      font-family: 'Cinzel', serif;
-      font-size: 12pt;
-      font-weight: 700;
-      letter-spacing: 2px;
-      color: #0369a1;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-    .official-contact-bar {
+    .doc-contact-row {
       display: flex;
       justify-content: center;
       align-items: center;
       flex-wrap: wrap;
       gap: 16px;
-      font-family: 'Inter', sans-serif;
-      font-size: 9.5pt;
-      color: #334155;
-      margin-top: 6px;
+      font-size: 12pt !important;
+      color: #000000;
     }
-    .official-contact-bar span {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-    .official-contact-bar a {
-      color: #0284c7 !important;
-      font-weight: 600;
+    .doc-contact-row a {
+      color: #0044cc !important;
+      font-weight: bold;
     }
 
     /* Sections */
     .doc-section {
-      margin-bottom: 22px;
+      margin-bottom: 16px;
       page-break-inside: auto;
       break-inside: auto;
     }
     .section-title {
-      font-family: 'Cinzel', serif;
-      font-size: 11.5pt;
-      font-weight: 800;
-      letter-spacing: 1.5px;
+      font-size: 13pt !important;
+      font-weight: bold !important;
+      color: #000000 !important;
+      border-bottom: 1.5px solid #000000;
+      padding-bottom: 2px;
+      margin-bottom: 8px;
       text-transform: uppercase;
-      color: #0f172a;
-      border-bottom: 1.5px solid #0f172a;
-      padding-bottom: 3px;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-    }
-    .section-subtitle {
-      font-family: 'Inter', sans-serif;
-      font-size: 8.5pt;
-      font-weight: 500;
-      color: #64748b;
-      letter-spacing: 0;
-      text-transform: none;
+      letter-spacing: 0.3px;
     }
 
-    /* About Paragraph */
-    .about-text {
+    /* Text */
+    .text-block {
       text-align: justify;
-      line-height: 1.65;
-      font-size: 10.5pt;
-      color: #1e293b;
+      line-height: 1.55;
+      font-size: 12pt !important;
+      color: #000000;
     }
 
-    /* Portfolyo Box (Before Deneyim) */
-    .portfolio-box {
-      background: #f8fafc;
-      border: 1.5px solid #0284c7;
-      border-left: 5px solid #0284c7;
-      padding: 12px 16px;
-      border-radius: 4px;
-      margin-bottom: 12px;
-      page-break-inside: avoid;
-      break-inside: avoid;
-    }
-    .portfolio-box-title {
-      font-family: 'Inter', sans-serif;
-      font-weight: 700;
-      font-size: 10pt;
-      color: #0f172a;
+    /* Portfolyo Box before Deneyim (clean, just the link) */
+    .portfolio-simple-box {
+      padding: 4px 0 6px 0;
       margin-bottom: 4px;
     }
-    .portfolio-box-desc {
-      font-size: 10pt;
-      color: #334155;
-      line-height: 1.5;
-      margin-bottom: 8px;
-    }
-    .portfolio-link-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-family: 'Inter', sans-serif;
-      font-size: 9.5pt;
-      font-weight: 700;
-      color: #0369a1 !important;
+    .portfolio-simple-link {
+      display: inline-block;
+      font-size: 12pt !important;
+      font-weight: bold;
+      color: #0044cc !important;
       text-decoration: underline;
-      background: #e0f2fe;
-      border: 1px solid #7dd3fc;
-      padding: 5px 12px;
-      border-radius: 4px;
-      transition: background 0.2s;
-    }
-    .portfolio-link-btn:hover {
-      background: #bae6fd;
     }
 
-    /* Timeline Items (Deneyim, Egitim, Gonullu) */
+    /* Timeline entries */
     .timeline-list {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
     .timeline-entry {
-      padding-bottom: 10px;
+      padding-bottom: 8px;
       border-bottom: 1px dotted #cbd5e1;
       page-break-inside: avoid;
       break-inside: avoid;
@@ -310,32 +188,26 @@
       margin-bottom: 2px;
     }
     .entry-role {
-      font-family: 'Inter', sans-serif;
-      font-size: 10.5pt;
-      font-weight: 700;
-      color: #0f172a;
+      font-size: 12pt !important;
+      font-weight: bold !important;
+      color: #000000;
     }
     .entry-date {
-      font-family: 'Inter', sans-serif;
-      font-size: 8.5pt;
-      font-weight: 600;
-      color: #475569;
-      background: #f1f5f9;
-      border: 1px solid #e2e8f0;
-      padding: 1px 8px;
-      border-radius: 3px;
+      font-size: 11pt !important;
+      font-style: italic;
+      color: #000000;
     }
     .entry-org {
-      font-size: 10pt;
+      font-size: 12pt !important;
       font-style: italic;
-      color: #334155;
-      margin-bottom: 4px;
+      color: #000000;
+      margin-bottom: 2px;
     }
     .entry-desc {
-      font-size: 10pt;
-      color: #334155;
+      font-size: 12pt !important;
+      color: #000000;
       text-align: justify;
-      line-height: 1.55;
+      line-height: 1.5;
       white-space: normal !important;
       overflow: visible !important;
     }
@@ -344,88 +216,66 @@
     .cert-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 6px;
+      gap: 8px;
+      margin-top: 4px;
     }
     .cert-card {
       background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 4px;
-      padding: 8px 12px;
+      border: 1px solid #d1d5db;
+      padding: 6px 10px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 6px;
+      gap: 4px;
       page-break-inside: avoid;
       break-inside: avoid;
     }
-    .cert-card:hover {
-      border-color: #0284c7;
-      background: #f8fafc;
-    }
     .cert-title {
-      font-family: 'Inter', sans-serif;
-      font-size: 9pt;
-      font-weight: 700;
-      color: #0f172a;
+      font-size: 11pt !important;
+      font-weight: bold !important;
+      color: #000000;
       line-height: 1.35;
     }
     .cert-issuer {
-      font-family: 'Inter', sans-serif;
-      font-size: 8.5pt;
-      font-weight: 600;
-      color: #4f46e5;
-      margin-top: 2px;
-    }
-    .cert-meta {
-      font-family: 'Inter', sans-serif;
-      font-size: 8pt;
-      color: #64748b;
+      font-size: 11pt !important;
+      font-style: italic;
+      color: #000000;
       margin-top: 1px;
     }
+    .cert-meta {
+      font-size: 10.5pt !important;
+      color: #334155;
+    }
     .cert-id {
-      font-family: 'Inter', sans-serif;
-      font-size: 7.8pt;
-      color: #475569;
-      font-family: monospace;
+      font-size: 10pt !important;
+      color: #334155;
     }
     .cert-link {
       display: inline-block !important;
-      font-family: 'Inter', sans-serif;
-      font-size: 8pt;
-      font-weight: 600;
-      color: #1d4ed8 !important;
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      padding: 3px 8px;
-      border-radius: 3px;
+      font-size: 11pt !important;
+      font-weight: bold;
+      color: #0044cc !important;
       text-decoration: underline;
-      align-self: flex-start;
-      margin-top: 4px;
-    }
-    .cert-link:hover {
-      background: #dbeafe;
-      color: #1e40af !important;
+      margin-top: 2px;
     }
 
-    /* Official Footer */
-    .doc-official-footer {
-      margin-top: 24px;
-      padding-top: 12px;
-      border-top: 1px solid #cbd5e1;
+    /* Footer */
+    .doc-footer {
+      margin-top: 18px;
+      padding-top: 8px;
+      border-top: 1px solid #000000;
       text-align: center;
-      font-family: 'Inter', sans-serif;
-      font-size: 8pt;
-      color: #64748b;
+      font-size: 11pt !important;
+      font-style: italic;
+      color: #334155;
     }
 
-    /* Print Specific Rules */
+    /* Print rules */
     @media print {
       html, body {
         background: #ffffff !important;
         color: #000000 !important;
-        font-size: 10pt !important;
-        line-height: 1.45 !important;
+        font-size: 12pt !important;
       }
       .no-print, .doc-toolbar {
         display: none !important;
@@ -440,75 +290,58 @@
         border: none !important;
         padding: 0 !important;
       }
-      .official-header {
+      .doc-main-header {
         border-bottom: 2px solid #000000 !important;
-      }
-      .official-header::after {
-        background: #000000 !important;
-      }
-      .official-republic, .official-name, .official-doc-title {
-        color: #000000 !important;
       }
       .section-title {
         border-bottom: 1.5px solid #000000 !important;
-        color: #000000 !important;
-      }
-      .portfolio-box {
-        background: #ffffff !important;
-        border: 1px solid #000000 !important;
-        border-left: 4px solid #000000 !important;
       }
       .cert-card {
-        border: 1px solid #cbd5e1 !important;
+        border: 1px solid #9ca3af !important;
         break-inside: avoid !important;
         page-break-inside: avoid !important;
       }
       a {
-        color: #1d4ed8 !important;
+        color: #0044cc !important;
         text-decoration: underline !important;
       }
       .cert-link {
-        background: transparent !important;
-        border: none !important;
-        padding: 0 !important;
-        color: #1d4ed8 !important;
+        color: #0044cc !important;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- Screen Floating Toolbar -->
+  <!-- Screen Toolbar -->
   <header class="doc-toolbar no-print">
     <div class="toolbar-left">
-      <a href="index.html" class="btn-back">
+      <a href="index.html" class="btn-toolbar">
         ← <span data-i18n="portfolyoya-don">Portfolyoya Dön</span>
       </a>
-      <div class="toolbar-title" data-i18n="toolbar-title">Sertan Çubukcu — Resmî Hâl Tercümesi Belgesi</div>
+      <div class="toolbar-title" data-i18n="toolbar-title">Sertan Çubukcu Hâl Tercümesi</div>
     </div>
     <div class="toolbar-right">
-      <a href="https://utrucce.github.io/alefportfolyo/" target="_blank" rel="noopener noreferrer" class="btn-back">
+      <a href="https://utrucce.github.io/alefportfolyo/" target="_blank" rel="noopener noreferrer" class="btn-toolbar">
         🌐 <span data-i18n="canli-site">Portfolyo Sitesi</span> ↗
       </a>
-      <button type="button" onclick="toggleDocLanguage()" class="btn-lang" id="langToggleBtn">
+      <button type="button" onclick="toggleDocLanguage()" class="btn-toolbar" id="langToggleBtn">
         🌍 English
       </button>
-      <button type="button" onclick="window.print()" class="btn-print">
+      <button type="button" onclick="window.print()" class="btn-toolbar btn-print-main">
         🖨️ <span data-i18n="pdf-yazdir">PDF İndir / Yazdır</span>
       </button>
     </div>
   </header>
 
-  <!-- Document Sheet Container -->
+  <!-- Document Sheet -->
   <main class="doc-page-wrapper">
     <article class="doc-sheet">
 
-      <!-- Official Crest & Title -->
-      <header class="official-header">
-        <div class="official-republic" data-i18n="official-republic">TÜRKİYE CUMHURİYETİ</div>
-        <h1 class="official-name">SERTAN ÇUBUKCU</h1>
-        <div class="official-doc-title" data-i18n="official-doc-title">HÂL TERCÜMESİ VE RESMÎ ÖZGEÇMİŞ BELGESİ</div>
-        <div class="official-contact-bar">
+      <!-- Single Line Bold Title -->
+      <header class="doc-main-header">
+        <h1 data-i18n="doc-main-title">Sertan Çubukcu Hâl Tercümesi</h1>
+        <div class="doc-contact-row">
           <span>📍 <span data-i18n="location">İstanbul, Türkiye</span></span>
           <span>📧 <a href="mailto:sertancubukcu@gmail.com">sertancubukcu@gmail.com</a></span>
           <span>🌐 <a href="https://utrucce.github.io/alefportfolyo/" target="_blank" rel="noopener noreferrer">https://utrucce.github.io/alefportfolyo/</a></span>
@@ -517,99 +350,86 @@
 
       <!-- 1. HAKKINDA -->
       <section class="doc-section">
-        <h2 class="section-title">
-          <span data-i18n="sec-about">HAKKINDA</span>
-          <span class="section-subtitle" data-i18n="sec-about-sub">Özet &amp; Meslekî Vizyon</span>
-        </h2>
-        <p class="about-text" data-i18n="about-content">
+        <h2 class="section-title" data-i18n="sec-about">HAKKINDA</h2>
+        <p class="text-block" data-i18n="about-content">
           Gelişime açık bir öğretmen adayı olarak; Türkçe Öğretmenliği alanında edindiğim lisans eğitimi sayesinde eğitim dünyasında uzmanlaşmayı hedefliyorum. Ayrıca gönüllü öğretmenlik tecrübem vesilesiyle modern eğitim tekniklerini ve yenilikçi yaklaşımları sınıf ortamına entegre edebilme becerim gelişmektedir. Çevrim içi ve fiziksel eğitim ortamlarındaki fırsatları takip ederek; sürekli gelişmeyi ve hayat boyu eğitim anlayışını benimsemekteyim. Farklı iş tecrübelerimden edindiğime göre; en çok insan odaklı ve insanlarla iletişime girdiğim işlerin bana uygun olduğunu ve insanlarla sağlıklı iletişim kurduğumda mutlu olduğumu fark ettim. Öğretmenlik mesleğinin gerektirdiği pedogojik uzmanlığa ek olarak; dijital yetkinlik için farklı eğitimler almaktayım. Aldığım eğitimleri beceriye dönüştürerek; insanlık için faydalı ürünler ve hizmetler üretmeyi amaçlamaktayım.
         </p>
       </section>
 
-      <!-- 2. RESMÎ PORTFOLYO (DENEYİMDEN ÖNCE) -->
+      <!-- 2. PORTFOLYO (DENEYİMDEN ÖNCE) -->
       <section class="doc-section">
-        <h2 class="section-title">
-          <span data-i18n="sec-portfolio">RESMÎ PORTFOLYO &amp; DİJİTAL ESERLER</span>
-          <span class="section-subtitle" data-i18n="sec-portfolio-sub">Canlı İnternet Projeleri</span>
-        </h2>
-        <div class="portfolio-box">
-          <div class="portfolio-box-title" data-i18n="portfolio-box-title">ALΣF (Alef) Dijital Portfolyo ve Eserler Portalı</div>
-          <p class="portfolio-box-desc" data-i18n="portfolio-box-desc">
-            Tüm sunî zekâ destekli eğitim projeleri, Android uygulamaları, 907 sayfalık Açıklamalı Ansiklopedik Mitoloji Sözlüğü, Google Play yayınları ve açık kaynak kod çalışmalarının yer aldığı resmî internet portfolyosu:
-          </p>
-          <a href="https://utrucce.github.io/alefportfolyo/" target="_blank" rel="noopener noreferrer" class="portfolio-link-btn">
-            🌐 <span data-i18n="portfolio-btn-text">Resmî Portfolyo Sitesini Ziyaret Et: https://utrucce.github.io/alefportfolyo/</span> &#8599;
+        <h2 class="section-title" data-i18n="sec-portfolio">PORTFOLYO</h2>
+        <div class="portfolio-simple-box">
+          <a href="https://utrucce.github.io/alefportfolyo/" target="_blank" rel="noopener noreferrer" class="portfolio-simple-link">
+            🌐 https://utrucce.github.io/alefportfolyo/ &#8599;
           </a>
         </div>
       </section>
 
       <!-- 3. DENEYİM (8 DENEYİM) -->
       <section class="doc-section">
-        <h2 class="section-title">
-          <span data-i18n="sec-experience">DENEYİM</span>
-          <span class="section-subtitle" data-i18n="sec-experience-sub">8 Deneyim</span>
-        </h2>
+        <h2 class="section-title" data-i18n="sec-experience">DENEYİM (8)</h2>
         <div class="timeline-list">
           <div class="timeline-entry">
             <div class="entry-header">
-              <div class="entry-role" data-tr="Eğitim İçerik Üreticisi" data-en="Educational Content Creator">Eğitim İçerik Üreticisi</div>
-              <div class="entry-date" data-tr="Oca 2026 - Devam ediyor · 11 ay" data-en="Jan 2026 - Present · 11 mos">Oca 2026 - Devam ediyor · 11 ay</div>
+              <span class="entry-role" data-tr="Eğitim İçerik Üreticisi" data-en="Educational Content Creator">Eğitim İçerik Üreticisi</span>
+              <span class="entry-date" data-tr="Oca 2026 - Devam ediyor · 11 ay" data-en="Jan 2026 - Present · 11 mos">Oca 2026 - Devam ediyor · 11 ay</span>
             </div>
             <div class="entry-org" data-tr="ALΣF · Kendi işim • İstanbul, Türkiye · Ofiste" data-en="ALΣF · Self-employed • Istanbul, Türkiye · On-site">ALΣF · Kendi işim • İstanbul, Türkiye · Ofiste</div>
             <p class="entry-desc" data-tr="Sunî zekâ destekli eğitim uygulamaları geliştirmekteyim. Bu projede PyCharm, Android Studio, Claude, Antigravity, Gemini, Codex, Termux, Github gibi araçlar kullanmaktayım. Soru üretimi, infografik vb. eğitim uygulamaları yaptım. Telegram botu, internet uygulamaları, editörlük uygulamaları, Android uygulamalar yaptım bu projede." data-en="I develop artificial intelligence-powered educational applications. In this project, I use tools such as PyCharm, Android Studio, Claude, Antigravity, Gemini, Codex, Termux, and GitHub. I have created educational applications for question generation, infographics, and more, including Telegram bots, web applications, editorial tools, and Android applications.">Sunî zekâ destekli eğitim uygulamaları geliştirmekteyim. Bu projede PyCharm, Android Studio, Claude, Antigravity, Gemini, Codex, Termux, Github gibi araçlar kullanmaktayım. Soru üretimi, infografik vb. eğitim uygulamaları yaptım. Telegram botu, internet uygulamaları, editörlük uygulamaları, Android uygulamalar yaptım bu projede.</p>
           </div>
           <div class="timeline-entry">
             <div class="entry-header">
-              <div class="entry-role" data-tr="Gönüllü Türkçe Öğretmeni" data-en="Volunteer Turkish Teacher">Gönüllü Türkçe Öğretmeni</div>
-              <div class="entry-date" data-tr="Eyl 2024 - Tem 2026 · 1 yıl 11 ay" data-en="Sep 2024 - Jul 2026 · 1 yr 11 mos">Eyl 2024 - Tem 2026 · 1 yıl 11 ay</div>
+              <span class="entry-role" data-tr="Gönüllü Türkçe Öğretmeni" data-en="Volunteer Turkish Teacher">Gönüllü Türkçe Öğretmeni</span>
+              <span class="entry-date" data-tr="Eyl 2024 - Tem 2026 · 1 yıl 11 ay" data-en="Sep 2024 - Jul 2026 · 1 yr 11 mos">Eyl 2024 - Tem 2026 · 1 yıl 11 ay</span>
             </div>
             <div class="entry-org" data-tr="Okul Destek Derneği · Serbest çalışan • Türkiye · Uzaktan" data-en="School Support Association (Okul Destek Derneği) · Freelance • Türkiye · Remote">Okul Destek Derneği · Serbest çalışan • Türkiye · Uzaktan</div>
             <p class="entry-desc" data-tr="Ükemizdeki devlet okullarında okuyan öğrencilere uzaktan eğitim yoluyla haftada 2 saat Türkçe kod sistemini doğru kullanmalarını sağlamak için onlara yardımcı olmaktayım. Öğrencilerin yazma vazifelerine geribildirim vererek; onların üretim süreçlerine katkı sunmaktayım." data-en="I assist students attending public schools in our country for 2 hours a week via distance education to help them use the Turkish language code system accurately. By providing feedback on students' writing assignments, I contribute to their creative and productive processes.">Ükemizdeki devlet okullarında okuyan öğrencilere uzaktan eğitim yoluyla haftada 2 saat Türkçe kod sistemini doğru kullanmalarını sağlamak için onlara yardımcı olmaktayım. Öğrencilerin yazma vazifelerine geribildirim vererek; onların üretim süreçlerine katkı sunmaktayım.</p>
           </div>
           <div class="timeline-entry">
             <div class="entry-header">
-              <div class="entry-role" data-tr="Depo Vazifelisi-Dönemsel (Serbest-Günlük)" data-en="Warehouse Associate - Seasonal (Freelance-Daily)">Depo Vazifelisi-Dönemsel (Serbest-Günlük)</div>
-              <div class="entry-date" data-tr="Nis 2023 - Ağu 2025 · 2 yıl 5 ay" data-en="Apr 2023 - Aug 2025 · 2 yrs 5 mos">Nis 2023 - Ağu 2025 · 2 yıl 5 ay</div>
+              <span class="entry-role" data-tr="Depo Vazifelisi-Dönemsel (Serbest-Günlük)" data-en="Warehouse Associate - Seasonal (Freelance-Daily)">Depo Vazifelisi-Dönemsel (Serbest-Günlük)</span>
+              <span class="entry-date" data-tr="Nis 2023 - Ağu 2025 · 2 yıl 5 ay" data-en="Apr 2023 - Aug 2025 · 2 yrs 5 mos">Nis 2023 - Ağu 2025 · 2 yıl 5 ay</span>
             </div>
             <div class="entry-org" data-tr="Aygaz A.Ş. · Serbest çalışan • Avcılar, İstanbul, Türkiye · Ofiste" data-en="Aygaz A.Ş. · Freelance • Avcılar, Istanbul, Türkiye · On-site">Aygaz A.Ş. · Serbest çalışan • Avcılar, İstanbul, Türkiye · Ofiste</div>
 
           </div>
           <div class="timeline-entry">
             <div class="entry-header">
-              <div class="entry-role" data-tr="Öğretmen Yetiştirme Programı" data-en="Teacher Training Program">Öğretmen Yetiştirme Programı</div>
-              <div class="entry-date" data-tr="Ara 2024 - Mar 2025 · 4 ay" data-en="Dec 2024 - Mar 2025 · 4 mos">Ara 2024 - Mar 2025 · 4 ay</div>
+              <span class="entry-role" data-tr="Öğretmen Yetiştirme Programı" data-en="Teacher Training Program">Öğretmen Yetiştirme Programı</span>
+              <span class="entry-date" data-tr="Ara 2024 - Mar 2025 · 4 ay" data-en="Dec 2024 - Mar 2025 · 4 mos">Ara 2024 - Mar 2025 · 4 ay</span>
             </div>
             <div class="entry-org" data-tr="Çınar Koleji · Stajyer • Başakşehir, İstanbul, Türkiye · Ofiste" data-en="Çınar College · Intern • Başakşehir, Istanbul, Türkiye · On-site">Çınar Koleji · Stajyer • Başakşehir, İstanbul, Türkiye · Ofiste</div>
 
           </div>
           <div class="timeline-entry">
             <div class="entry-header">
-              <div class="entry-role" data-tr="Öğretmenlik Uygulaması-Esenler Yunus Emre Ortaokulu" data-en="Teaching Practicum - Esenler Yunus Emre Middle School">Öğretmenlik Uygulaması-Esenler Yunus Emre Ortaokulu</div>
-              <div class="entry-date" data-tr="Eki 2023 - Haz 2024 · 9 ay" data-en="Oct 2023 - Jun 2024 · 9 mos">Eki 2023 - Haz 2024 · 9 ay</div>
+              <span class="entry-role" data-tr="Öğretmenlik Uygulaması-Esenler Yunus Emre Ortaokulu" data-en="Teaching Practicum - Esenler Yunus Emre Middle School">Öğretmenlik Uygulaması-Esenler Yunus Emre Ortaokulu</span>
+              <span class="entry-date" data-tr="Eki 2023 - Haz 2024 · 9 ay" data-en="Oct 2023 - Jun 2024 · 9 mos">Eki 2023 - Haz 2024 · 9 ay</span>
             </div>
             <div class="entry-org" data-tr="Türkiye Cumhuriyeti Millî Eğitim Bakanlığı · Yarı zamanlı • Esenler, İstanbul, Türkiye" data-en="Republic of Türkiye Ministry of National Education · Part-time • Esenler, Istanbul, Türkiye">Türkiye Cumhuriyeti Millî Eğitim Bakanlığı · Yarı zamanlı • Esenler, İstanbul, Türkiye</div>
             <p class="entry-desc" data-tr="Üniversite mecburi dersi olarak aldığım; öğretmenlik uygulaması sayesinde okul ekosisteminin dinamiklerini tanıma fırsatı buldum. Öğrencileri gözlemleyerek; onların öğrenme stratejilerini fark etmeye çalıştım." data-en="Through the mandatory university teaching practicum course, I had the opportunity to experience the dynamics of the school ecosystem firsthand. By observing students, I worked on identifying and understanding their learning strategies.">Üniversite mecburi dersi olarak aldığım; öğretmenlik uygulaması sayesinde okul ekosisteminin dinamiklerini tanıma fırsatı buldum. Öğrencileri gözlemleyerek; onların öğrenme stratejilerini fark etmeye çalıştım.</p>
           </div>
           <div class="timeline-entry">
             <div class="entry-header">
-              <div class="entry-role" data-tr="Kargo Çalışanı" data-en="Cargo Operations Staff">Kargo Çalışanı</div>
-              <div class="entry-date" data-tr="Şub 2020 - Ağu 2020 · 7 ay" data-en="Feb 2020 - Aug 2020 · 7 mos">Şub 2020 - Ağu 2020 · 7 ay</div>
+              <span class="entry-role" data-tr="Kargo Çalışanı" data-en="Cargo Operations Staff">Kargo Çalışanı</span>
+              <span class="entry-date" data-tr="Şub 2020 - Ağu 2020 · 7 ay" data-en="Feb 2020 - Aug 2020 · 7 mos">Şub 2020 - Ağu 2020 · 7 ay</span>
             </div>
             <div class="entry-org" data-tr="MNG Kargo - a company of DHL · Tam zamanlı • Esenyurt, İstanbul, Türkiye" data-en="MNG Kargo - a company of DHL · Full-time • Esenyurt, Istanbul, Türkiye">MNG Kargo - a company of DHL · Tam zamanlı • Esenyurt, İstanbul, Türkiye</div>
 
           </div>
           <div class="timeline-entry">
             <div class="entry-header">
-              <div class="entry-role" data-tr="Paketleme Elemanı" data-en="Packaging Associate">Paketleme Elemanı</div>
-              <div class="entry-date" data-tr="May 2018 - Oca 2019 · 9 ay" data-en="May 2018 - Jan 2019 · 9 mos">May 2018 - Oca 2019 · 9 ay</div>
+              <span class="entry-role" data-tr="Paketleme Elemanı" data-en="Packaging Associate">Paketleme Elemanı</span>
+              <span class="entry-date" data-tr="May 2018 - Oca 2019 · 9 ay" data-en="May 2018 - Jan 2019 · 9 mos">May 2018 - Oca 2019 · 9 ay</span>
             </div>
             <div class="entry-org" data-tr="Tempo Şekerleme · Tam zamanlı • Arnavutköy, İstanbul, Türkiye" data-en="Tempo Confectionery · Full-time • Arnavutköy, Istanbul, Türkiye">Tempo Şekerleme · Tam zamanlı • Arnavutköy, İstanbul, Türkiye</div>
 
           </div>
           <div class="timeline-entry">
             <div class="entry-header">
-              <div class="entry-role" data-tr="Kasiyer" data-en="Cashier">Kasiyer</div>
-              <div class="entry-date" data-tr="Mar 2016 - Ağu 2016 · 6 ay" data-en="Mar 2016 - Aug 2016 · 6 mos">Mar 2016 - Ağu 2016 · 6 ay</div>
+              <span class="entry-role" data-tr="Kasiyer" data-en="Cashier">Kasiyer</span>
+              <span class="entry-date" data-tr="Mar 2016 - Ağu 2016 · 6 ay" data-en="Mar 2016 - Aug 2016 · 6 mos">Mar 2016 - Ağu 2016 · 6 ay</span>
             </div>
             <div class="entry-org" data-tr="" data-en=""></div>
 
@@ -619,29 +439,26 @@
 
       <!-- 4. EĞİTİM (3 EĞİTİM) -->
       <section class="doc-section">
-        <h2 class="section-title">
-          <span data-i18n="sec-education">EĞİTİM</span>
-          <span class="section-subtitle" data-i18n="sec-education-sub">3 Eğitim</span>
-        </h2>
+        <h2 class="section-title" data-i18n="sec-education">EĞİTİM (3)</h2>
         <div class="timeline-list">
           <div class="timeline-entry">
             <div class="entry-header">
-              <div class="entry-role" data-tr="Yıldız Teknik Üniversitesi" data-en="Yıldız Technical University">Yıldız Teknik Üniversitesi</div>
-              <div class="entry-date" data-tr="Eyl 2021 – Oca 2025" data-en="Sep 2021 – Jan 2025">Eyl 2021 – Oca 2025</div>
+              <span class="entry-role" data-tr="Yıldız Teknik Üniversitesi" data-en="Yıldız Technical University">Yıldız Teknik Üniversitesi</span>
+              <span class="entry-date" data-tr="Eyl 2021 – Oca 2025" data-en="Sep 2021 – Jan 2025">Eyl 2021 – Oca 2025</span>
             </div>
             <div class="entry-org" data-tr="Lisans Derecesi, Türkçe Öğretmenliği" data-en="Bachelor's Degree, Turkish Language Teaching">Lisans Derecesi, Türkçe Öğretmenliği</div>
           </div>
           <div class="timeline-entry">
             <div class="entry-header">
-              <div class="entry-role" data-tr="İstanbul Üniversitesi-Cerrahpaşa" data-en="Istanbul University-Cerrahpaşa">İstanbul Üniversitesi-Cerrahpaşa</div>
-              <div class="entry-date" data-tr="Eki 2025 – Devam ediyor" data-en="Oct 2025 – Present">Eki 2025 – Devam ediyor</div>
+              <span class="entry-role" data-tr="İstanbul Üniversitesi-Cerrahpaşa" data-en="Istanbul University-Cerrahpaşa">İstanbul Üniversitesi-Cerrahpaşa</span>
+              <span class="entry-date" data-tr="Eki 2025 – Devam ediyor" data-en="Oct 2025 – Present">Eki 2025 – Devam ediyor</span>
             </div>
             <div class="entry-org" data-tr="Spor İdareciliği" data-en="Sports Management">Spor İdareciliği</div>
           </div>
           <div class="timeline-entry">
             <div class="entry-header">
-              <div class="entry-role" data-tr="Çakmaklı Cumhuriyet Anadolu Lisesi" data-en="Çakmaklı Cumhuriyet Anatolian High School">Çakmaklı Cumhuriyet Anadolu Lisesi</div>
-              <div class="entry-date" data-tr="Eyl 2011 – Haz 2015" data-en="Sep 2011 – Jun 2015">Eyl 2011 – Haz 2015</div>
+              <span class="entry-role" data-tr="Çakmaklı Cumhuriyet Anadolu Lisesi" data-en="Çakmaklı Cumhuriyet Anatolian High School">Çakmaklı Cumhuriyet Anadolu Lisesi</span>
+              <span class="entry-date" data-tr="Eyl 2011 – Haz 2015" data-en="Sep 2011 – Jun 2015">Eyl 2011 – Haz 2015</span>
             </div>
             <div class="entry-org" data-tr="" data-en=""></div>
           </div>
@@ -650,17 +467,14 @@
 
       <!-- 5. PROJELER & YAYINLAR -->
       <section class="doc-section">
-        <h2 class="section-title">
-          <span data-i18n="sec-projects">PROJELER &amp; YAYINLAR</span>
-          <span class="section-subtitle" data-i18n="sec-projects-sub">1 Proje • 1 Yayın</span>
-        </h2>
+        <h2 class="section-title" data-i18n="sec-projects">PROJELER &amp; YAYINLAR</h2>
         <div class="timeline-list">
           <div class="timeline-entry">
             <div class="entry-header">
-              <div class="entry-role" data-tr="Sosyal Aidiyet ve Okuma Performansına İlişkisinde Aile Motivasyonunun Aracılığı: PISA Tabanlı İkincil Bir Analiz" data-en="The Mediating Role of Family Motivation in the Relationship Between Social Belonging and Reading Performance: A PISA-Based Secondary Analysis">
+              <span class="entry-role" data-tr="Sosyal Aidiyet ve Okuma Performansına İlişkisinde Aile Motivasyonunun Aracılığı: PISA Tabanlı İkincil Bir Analiz" data-en="The Mediating Role of Family Motivation in the Relationship Between Social Belonging and Reading Performance: A PISA-Based Secondary Analysis">
                 Sosyal Aidiyet ve Okuma Performansına İlişkisinde Aile Motivasyonunun Aracılığı: PISA Tabanlı İkincil Bir Analiz
-              </div>
-              <div class="entry-date" data-tr="Proje" data-en="Project">Proje</div>
+              </span>
+              <span class="entry-date" data-tr="Proje" data-en="Project">Proje</span>
             </div>
             <div class="entry-org" data-tr="2209-A - Üniversite Öğrencileri Araştırma Projeleri Destekleme Programı" data-en="2209-A - University Students Research Projects Support Program">
               2209-A - Üniversite Öğrencileri Araştırma Projeleri Destekleme Programı
@@ -668,8 +482,8 @@
           </div>
           <div class="timeline-entry">
             <div class="entry-header">
-              <div class="entry-role" data-tr="Utrucce-Fantastik Hikâye" data-en="Utrucce-Fantastic Tale">Utrucce-Fantastik Hikâye</div>
-              <div class="entry-date" data-tr="Rakuten Kobo · 13 May 2025" data-en="Rakuten Kobo · May 13, 2025">Rakuten Kobo · 13 May 2025</div>
+              <span class="entry-role" data-tr="Utrucce-Fantastik Hikâye" data-en="Utrucce-Fantastic Tale">Utrucce-Fantastik Hikâye</span>
+              <span class="entry-date" data-tr="Rakuten Kobo · 13 May 2025" data-en="Rakuten Kobo · May 13, 2025">Rakuten Kobo · 13 May 2025</span>
             </div>
             <div class="entry-org" data-tr="Yayınlar & Eserler" data-en="Publications & Works">Yayınlar &amp; Eserler</div>
             <div style="margin-top: 4px;">
@@ -683,71 +497,68 @@
 
       <!-- 6. GÖNÜLLÜ ÇALIŞMA (8 GÖNÜLLÜ ÇALIŞMA) -->
       <section class="doc-section">
-        <h2 class="section-title">
-          <span data-i18n="sec-volunteer">GÖNÜLLÜ ÇALIŞMA</span>
-          <span class="section-subtitle" data-i18n="sec-volunteer-sub">8 Gönüllü Çalışma</span>
-        </h2>
+        <h2 class="section-title" data-i18n="sec-volunteer">GÖNÜLLÜ ÇALIŞMA (8)</h2>
         <div class="timeline-list">
           <div class="timeline-entry">
             <div class="entry-header">
-              <div class="entry-role" data-tr="Gönüllü Çalışan, Editör" data-en="Volunteer Staff, Editor">Gönüllü Çalışan, Editör</div>
-              <div class="entry-date" data-tr="Ara 2021 - Devam ediyor · 5 yıl" data-en="Dec 2021 - Present · 5 yrs">Ara 2021 - Devam ediyor · 5 yıl</div>
+              <span class="entry-role" data-tr="Gönüllü Çalışan, Editör" data-en="Volunteer Staff, Editor">Gönüllü Çalışan, Editör</span>
+              <span class="entry-date" data-tr="Ara 2021 - Devam ediyor · 5 yıl" data-en="Dec 2021 - Present · 5 yrs">Ara 2021 - Devam ediyor · 5 yıl</span>
             </div>
             <div class="entry-org" data-tr="Dil Akademisi • Eğitim" data-en="Language Academy • Education">Dil Akademisi • Eğitim</div>
 
           </div>
           <div class="timeline-entry">
             <div class="entry-header">
-              <div class="entry-role" data-tr="Bağış Gönüllüsü" data-en="Donation Volunteer">Bağış Gönüllüsü</div>
-              <div class="entry-date" data-tr="Haz 2017 - Devam ediyor · 9 yıl 6 ay" data-en="Jun 2017 - Present · 9 yrs 6 mos">Haz 2017 - Devam ediyor · 9 yıl 6 ay</div>
+              <span class="entry-role" data-tr="Bağış Gönüllüsü" data-en="Donation Volunteer">Bağış Gönüllüsü</span>
+              <span class="entry-date" data-tr="Haz 2017 - Devam ediyor · 9 yıl 6 ay" data-en="Jun 2017 - Present · 9 yrs 6 mos">Haz 2017 - Devam ediyor · 9 yıl 6 ay</span>
             </div>
             <div class="entry-org" data-tr="Kızılay • Sağlık" data-en="Turkish Red Crescent (Kızılay) • Health">Kızılay • Sağlık</div>
 
           </div>
           <div class="timeline-entry">
             <div class="entry-header">
-              <div class="entry-role" data-tr="Metin Okuyucusu" data-en="Text Reader for the Visually Impaired">Metin Okuyucusu</div>
-              <div class="entry-date" data-tr="Kas 2025 - Devam ediyor · 1 yıl 1 ay" data-en="Nov 2025 - Present · 1 yr 1 mo">Kas 2025 - Devam ediyor · 1 yıl 1 ay</div>
+              <span class="entry-role" data-tr="Metin Okuyucusu" data-en="Text Reader for the Visually Impaired">Metin Okuyucusu</span>
+              <span class="entry-date" data-tr="Kas 2025 - Devam ediyor · 1 yıl 1 ay" data-en="Nov 2025 - Present · 1 yr 1 mo">Kas 2025 - Devam ediyor · 1 yıl 1 ay</span>
             </div>
             <div class="entry-org" data-tr="Ders Ortağım Projesi • Sosyal Hizmetler" data-en="My Study Partner Project • Social Services">Ders Ortağım Projesi • Sosyal Hizmetler</div>
             <p class="entry-desc" data-tr="Görme engelli kardeşlerimize ilgili metinleri okumaktayım." data-en="I read educational and literary texts aloud for our visually impaired brothers and sisters.">Görme engelli kardeşlerimize ilgili metinleri okumaktayım.</p>
           </div>
           <div class="timeline-entry">
             <div class="entry-header">
-              <div class="entry-role" data-tr="Gönüllü Türkçe Öğretmeni" data-en="Volunteer Turkish Teacher">Gönüllü Türkçe Öğretmeni</div>
-              <div class="entry-date" data-tr="Eyl 2025 - May 2026 · 9 ay" data-en="Sep 2025 - May 2026 · 9 mos">Eyl 2025 - May 2026 · 9 ay</div>
+              <span class="entry-role" data-tr="Gönüllü Türkçe Öğretmeni" data-en="Volunteer Turkish Teacher">Gönüllü Türkçe Öğretmeni</span>
+              <span class="entry-date" data-tr="Eyl 2025 - May 2026 · 9 ay" data-en="Sep 2025 - May 2026 · 9 mos">Eyl 2025 - May 2026 · 9 ay</span>
             </div>
             <div class="entry-org" data-tr="Okul Destek Derneği • Eğitim" data-en="School Support Association (Okul Destek Derneği) • Education">Okul Destek Derneği • Eğitim</div>
 
           </div>
           <div class="timeline-entry">
             <div class="entry-header">
-              <div class="entry-role" data-tr="Destek Ekip Gönüllüsü" data-en="Support Team Volunteer">Destek Ekip Gönüllüsü</div>
-              <div class="entry-date" data-tr="Eki 2025 - Devam ediyor · 1 yıl 2 ay" data-en="Oct 2025 - Present · 1 yr 2 mos">Eki 2025 - Devam ediyor · 1 yıl 2 ay</div>
+              <span class="entry-role" data-tr="Destek Ekip Gönüllüsü" data-en="Support Team Volunteer">Destek Ekip Gönüllüsü</span>
+              <span class="entry-date" data-tr="Eki 2025 - Devam ediyor · 1 yıl 2 ay" data-en="Oct 2025 - Present · 1 yr 2 mos">Eki 2025 - Devam ediyor · 1 yıl 2 ay</span>
             </div>
             <div class="entry-org" data-tr="T.C. İçişleri Bakanlığı Afet ve Acil Durum Yönetimi Başkanlığı - AFAD • Felaket ve İnsani Yardım" data-en="Republic of Türkiye Ministry of Interior Disaster and Emergency Management Presidency (AFAD) • Disaster and Humanitarian Relief">T.C. İçişleri Bakanlığı Afet ve Acil Durum Yönetimi Başkanlığı - AFAD • Felaket ve İnsani Yardım</div>
             <p class="entry-desc" data-tr="Destek ekip gönüllüsü olarak çadır kurma, profesyonel ekiplerin verdiği talimatlar doğrultusunda arama-kurtarma faaliyetlerinde bulunma gibi vazifeler yapmaktayım. Bu süreçte arama ve kurtarma, sosyal yardım, yangın, ilkyardım gibi konularda, afet ve acil durum hallerinde profesyonel ekiplere destek olabilecek bilgi ve beceriye sahip olacak eğitimler almaktayım." data-en="As a support team volunteer, I perform duties such as setting up tents and participating in search and rescue operations under the guidance of professional teams. Throughout this process, I receive training in search and rescue, social aid, fire safety, and first aid to acquire the knowledge and skills needed to support professional teams during disasters and emergencies.">Destek ekip gönüllüsü olarak çadır kurma, profesyonel ekiplerin verdiği talimatlar doğrultusunda arama-kurtarma faaliyetlerinde bulunma gibi vazifeler yapmaktayım. Bu süreçte arama ve kurtarma, sosyal yardım, yangın, ilkyardım gibi konularda, afet ve acil durum hallerinde profesyonel ekiplere destek olabilecek bilgi ve beceriye sahip olacak eğitimler almaktayım.</p>
           </div>
           <div class="timeline-entry">
             <div class="entry-header">
-              <div class="entry-role" data-tr="Eğitim İçerik Üreticisi" data-en="Educational Content Creator">Eğitim İçerik Üreticisi</div>
-              <div class="entry-date" data-tr="Tem 2026 - Devam ediyor · 5 ay" data-en="Jul 2026 - Present · 5 mos">Tem 2026 - Devam ediyor · 5 ay</div>
+              <span class="entry-role" data-tr="Eğitim İçerik Üreticisi" data-en="Educational Content Creator">Eğitim İçerik Üreticisi</span>
+              <span class="entry-date" data-tr="Tem 2026 - Devam ediyor · 5 ay" data-en="Jul 2026 - Present · 5 mos">Tem 2026 - Devam ediyor · 5 ay</span>
             </div>
             <div class="entry-org" data-tr="ALΣF • Eğitim" data-en="ALΣF • Education">ALΣF • Eğitim</div>
             <p class="entry-desc" data-tr="Android uygulama geliştirme süreçlerinde çalışıyorum. Ayrıca içerikleri üretmekten sorumluyum. Soru hazırlamaktayım." data-en="I work on Android application development processes and am responsible for content production and question authoring.">Android uygulama geliştirme süreçlerinde çalışıyorum. Ayrıca içerikleri üretmekten sorumluyum. Soru hazırlamaktayım.</p>
           </div>
           <div class="timeline-entry">
             <div class="entry-header">
-              <div class="entry-role" data-tr="Etkinlik Görevlisi" data-en="Event Coordinator">Etkinlik Görevlisi</div>
-              <div class="entry-date" data-tr="Eki 2025 - Devam ediyor · 1 yıl 2 ay" data-en="Oct 2025 - Present · 1 yr 2 mos">Eki 2025 - Devam ediyor · 1 yıl 2 ay</div>
+              <span class="entry-role" data-tr="Etkinlik Görevlisi" data-en="Event Coordinator">Etkinlik Görevlisi</span>
+              <span class="entry-date" data-tr="Eki 2025 - Devam ediyor · 1 yıl 2 ay" data-en="Oct 2025 - Present · 1 yr 2 mos">Eki 2025 - Devam ediyor · 1 yıl 2 ay</span>
             </div>
             <div class="entry-org" data-tr="İBB Spor İstanbul • Sosyal Hizmetler" data-en="IMM Spor Istanbul • Social Services">İBB Spor İstanbul • Sosyal Hizmetler</div>
 
           </div>
           <div class="timeline-entry">
             <div class="entry-header">
-              <div class="entry-role" data-tr="Gönüllü Çalışan" data-en="Volunteer Staff">Gönüllü Çalışan</div>
-              <div class="entry-date" data-tr="Şub 2018 - Devam ediyor · 8 yıl 10 ay" data-en="Feb 2018 - Present · 8 yrs 10 mos">Şub 2018 - Devam ediyor · 8 yıl 10 ay</div>
+              <span class="entry-role" data-tr="Gönüllü Çalışan" data-en="Volunteer Staff">Gönüllü Çalışan</span>
+              <span class="entry-date" data-tr="Şub 2018 - Devam ediyor · 8 yıl 10 ay" data-en="Feb 2018 - Present · 8 yrs 10 mos">Şub 2018 - Devam ediyor · 8 yıl 10 ay</span>
             </div>
             <div class="entry-org" data-tr="" data-en=""></div>
 
@@ -757,10 +568,7 @@
 
       <!-- 7. LİSANSLAR VE SERTİFİKALAR (53 SERTİFİKA) -->
       <section class="doc-section">
-        <h2 class="section-title">
-          <span data-i18n="sec-certs">LİSANSLAR VE SERTİFİKALAR</span>
-          <span class="section-subtitle" data-i18n="sec-certs-sub">53 Resmî Sertifika &amp; Yeterlilik Belgesi</span>
-        </h2>
+        <h2 class="section-title" data-i18n="sec-certs">LİSANSLAR VE SERTİFİKALAR (53)</h2>
         <div class="cert-grid">
           <div class="cert-card">
             <div>
@@ -771,7 +579,7 @@
             </div>
             <div>
               <a href="https://verified.sertifier.com/tr/verify/49350264773841/" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Resmî Belgeyi Doğrula</span> &#8599;
+                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
               </a>
             </div>
           </div>
@@ -784,7 +592,7 @@
             </div>
             <div>
               <a href="https://verified.sertifier.com/tr/verify/04142718902019/" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Resmî Belgeyi Doğrula</span> &#8599;
+                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
               </a>
             </div>
           </div>
@@ -797,7 +605,7 @@
             </div>
             <div>
               <a href="https://drive.google.com/file/d/1Qym0PqHEQFKew5OJJJvjGwAgTR2QBkft/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Resmî Belgeyi Doğrula</span> &#8599;
+                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
               </a>
             </div>
           </div>
@@ -810,7 +618,7 @@
             </div>
             <div>
               <a href="https://drive.google.com/file/d/1LR3KHDEfDNrH2Lw-bsqbDghUZ7eHk9Zb/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Resmî Belgeyi Doğrula</span> &#8599;
+                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
               </a>
             </div>
           </div>
@@ -823,7 +631,7 @@
             </div>
             <div>
               <a href="https://drive.google.com/file/d/1tPR0f1hv9QOMhnh3eF6_Ceq7E5k8wUPA/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Resmî Belgeyi Doğrula</span> &#8599;
+                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
               </a>
             </div>
           </div>
@@ -836,7 +644,7 @@
             </div>
             <div>
               <a href="https://drive.google.com/file/d/10D2ipZf65-1PE0JykV-6DYdXCY1KvQG0/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Resmî Belgeyi Doğrula</span> &#8599;
+                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
               </a>
             </div>
           </div>
@@ -849,7 +657,7 @@
             </div>
             <div>
               <a href="https://drive.google.com/file/d/1E41FM6VL86acmli8cIwdwJWYXMJiCMtJ/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Resmî Belgeyi Doğrula</span> &#8599;
+                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
               </a>
             </div>
           </div>
@@ -862,7 +670,7 @@
             </div>
             <div>
               <a href="https://drive.google.com/file/d/16Z6bvRiWAJogQW8uyTbEae4BG0zn64PG/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Resmî Belgeyi Doğrula</span> &#8599;
+                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
               </a>
             </div>
           </div>
@@ -875,7 +683,7 @@
             </div>
             <div>
               <a href="https://www.iienstitu.com/sertifika-sorgulama/sertifika/146171037492" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Resmî Belgeyi Doğrula</span> &#8599;
+                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
               </a>
             </div>
           </div>
@@ -888,7 +696,7 @@
             </div>
             <div>
               <a href="https://drive.google.com/file/d/19lOhcN8F21XKCQ4jGwZ7C54Cg4LAUjeL/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Resmî Belgeyi Doğrula</span> &#8599;
+                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
               </a>
             </div>
           </div>
@@ -901,7 +709,7 @@
             </div>
             <div>
               <a href="https://drive.google.com/file/d/1EO7Ce2abw5cGmH9vAFttzax7yE8Yuq0d/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Resmî Belgeyi Doğrula</span> &#8599;
+                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
               </a>
             </div>
           </div>
@@ -914,7 +722,7 @@
             </div>
             <div>
               <a href="https://drive.google.com/file/d/1DReTgL3tryhBXHapgjf-vx7NOdxZi4AW/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Resmî Belgeyi Doğrula</span> &#8599;
+                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
               </a>
             </div>
           </div>
@@ -927,7 +735,7 @@
             </div>
             <div>
               <a href="https://drive.google.com/file/d/19pMxtblMYHJPHceixdfxEv6qjwNXyxY-/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Resmî Belgeyi Doğrula</span> &#8599;
+                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
               </a>
             </div>
           </div>
@@ -940,7 +748,7 @@
             </div>
             <div>
               <a href="https://drive.google.com/file/d/1y8DgzB3dqQcm9ZVIlF8bAuP7dKaTRqk_/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Resmî Belgeyi Doğrula</span> &#8599;
+                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
               </a>
             </div>
           </div>
@@ -953,7 +761,7 @@
             </div>
             <div>
               <a href="https://www.iienstitu.com/sertifika-sorgulama/sertifika/146171017202" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Resmî Belgeyi Doğrula</span> &#8599;
+                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
               </a>
             </div>
           </div>
@@ -966,7 +774,7 @@
             </div>
             <div>
               <a href="https://drive.google.com/file/d/1WS4huzjkB-GtFymkLUyxnt3Ku3jXv1jA/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Resmî Belgeyi Doğrula</span> &#8599;
+                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
               </a>
             </div>
           </div>
@@ -979,7 +787,7 @@
             </div>
             <div>
               <a href="https://drive.google.com/file/d/1K2BwBiX2ogWQjBQaeTFtwXc-TGMkMt7Q/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Resmî Belgeyi Doğrula</span> &#8599;
+                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
               </a>
             </div>
           </div>
@@ -992,7 +800,7 @@
             </div>
             <div>
               <a href="https://drive.google.com/file/d/1kCcZ8xamwXYO9AKN0h2GOMHjxQbfhjAz/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Resmî Belgeyi Doğrula</span> &#8599;
+                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
               </a>
             </div>
           </div>
@@ -1005,7 +813,7 @@
             </div>
             <div>
               <a href="https://www.iienstitu.com/sertifika-sorgulama/sertifika/146171079022" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Resmî Belgeyi Doğrula</span> &#8599;
+                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
               </a>
             </div>
           </div>
@@ -1018,7 +826,7 @@
             </div>
             <div>
               <a href="https://drive.google.com/file/d/18oezHnFdnACDfRz2bOlZA2ywFsr6SiWi/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Resmî Belgeyi Doğrula</span> &#8599;
+                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
               </a>
             </div>
           </div>
@@ -1031,7 +839,7 @@
             </div>
             <div>
               <a href="https://drive.google.com/file/d/1cLLRHuk_JXTZTxw7eVdv3d9zy1hOiJfC/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Resmî Belgeyi Doğrula</span> &#8599;
+                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
               </a>
             </div>
           </div>
@@ -1044,7 +852,7 @@
             </div>
             <div>
               <a href="https://www.btkakademi.gov.tr/portal/certificate/validate?certificateId=D2xh1y79wN" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Resmî Belgeyi Doğrula</span> &#8599;
+                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
               </a>
             </div>
           </div>
@@ -1057,7 +865,7 @@
             </div>
             <div>
               <a href="https://www.btkakademi.gov.tr/portal/certificate/validate?certificateId=rKjhGozL8P" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Resmî Belgeyi Doğrula</span> &#8599;
+                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
               </a>
             </div>
           </div>
@@ -1070,7 +878,7 @@
             </div>
             <div>
               <a href="https://drive.google.com/file/d/1tuUPvAAGMhCPUmdN1oREaMxUX_iGbcEb/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Resmî Belgeyi Doğrula</span> &#8599;
+                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
               </a>
             </div>
           </div>
@@ -1083,7 +891,7 @@
             </div>
             <div>
               <a href="https://www.btkakademi.gov.tr/portal/certificate/validate?certificateId=kK1hVyD4NL" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Resmî Belgeyi Doğrula</span> &#8599;
+                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
               </a>
             </div>
           </div>
@@ -1096,7 +904,7 @@
             </div>
             <div>
               <a href="https://drive.google.com/file/d/1G3t8TnYBeocGg2uieCmqL62tEuKbVRGp/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Resmî Belgeyi Doğrula</span> &#8599;
+                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
               </a>
             </div>
           </div>
@@ -1109,7 +917,7 @@
             </div>
             <div>
               <a href="https://drive.google.com/file/d/1MCUxFa_slQXi4ZOp2goCbXr9_V3Vot8i/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Resmî Belgeyi Doğrula</span> &#8599;
+                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
               </a>
             </div>
           </div>
@@ -1122,7 +930,7 @@
             </div>
             <div>
               <a href="https://drive.google.com/file/d/1YszkviYgPUj_g7pF-isbkFxoDb9d9mbJ/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Resmî Belgeyi Doğrula</span> &#8599;
+                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
               </a>
             </div>
           </div>
@@ -1135,7 +943,7 @@
             </div>
             <div>
               <a href="https://www.turkiye.gov.tr/istanbul-gedik-universitesi-sertifika-sorgulama?barkodlu=belge" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Resmî Belgeyi Doğrula</span> &#8599;
+                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
               </a>
             </div>
           </div>
@@ -1148,7 +956,7 @@
             </div>
             <div>
               <a href="https://drive.google.com/file/d/1TdPvz6DneUbkJA9xqjPY0IVs-YbzOGy7/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Resmî Belgeyi Doğrula</span> &#8599;
+                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
               </a>
             </div>
           </div>
@@ -1161,7 +969,7 @@
             </div>
             <div>
               <a href="https://akbes.com.tr/sertifikalarim" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Resmî Belgeyi Doğrula</span> &#8599;
+                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
               </a>
             </div>
           </div>
@@ -1174,7 +982,7 @@
             </div>
             <div>
               <a href="https://www.turkiye.gov.tr/trt-genel-mudurlugu-sertifika-sorgulama" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Resmî Belgeyi Doğrula</span> &#8599;
+                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
               </a>
             </div>
           </div>
@@ -1187,7 +995,7 @@
             </div>
             <div>
               <a href="https://www.turkiye.gov.tr/kto-karatay-universitesi-sertifika-sorgulama" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Resmî Belgeyi Doğrula</span> &#8599;
+                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
               </a>
             </div>
           </div>
@@ -1200,7 +1008,7 @@
             </div>
             <div>
               <a href="https://www.iienstitu.com/sertifika-sorgulama/sertifika/146171070392" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Resmî Belgeyi Doğrula</span> &#8599;
+                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
               </a>
             </div>
           </div>
@@ -1213,7 +1021,7 @@
             </div>
             <div>
               <a href="https://drive.google.com/file/d/1eg0eJphrujsRyT-yRvWrhkNgHvyrP3NJ/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Resmî Belgeyi Doğrula</span> &#8599;
+                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
               </a>
             </div>
           </div>
@@ -1226,7 +1034,7 @@
             </div>
             <div>
               <a href="https://drive.google.com/file/d/1aD5WVh9-IYouNOCEYU0ow_8wmX1Ubm9o/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Resmî Belgeyi Doğrula</span> &#8599;
+                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
               </a>
             </div>
           </div>
@@ -1239,7 +1047,7 @@
             </div>
             <div>
               <a href="https://gonullu.afad.gov.tr/Dokumanlar/SertifikaDogrulama" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Resmî Belgeyi Doğrula</span> &#8599;
+                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
               </a>
             </div>
           </div>
@@ -1252,7 +1060,7 @@
             </div>
             <div>
               <a href="https://gonullu.afad.gov.tr/Dokumanlar/SertifikaDogrulama" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Resmî Belgeyi Doğrula</span> &#8599;
+                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
               </a>
             </div>
           </div>
@@ -1265,7 +1073,7 @@
             </div>
             <div>
               <a href="https://gonullu.afad.gov.tr/Dokumanlar/SertifikaDogrulama" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Resmî Belgeyi Doğrula</span> &#8599;
+                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
               </a>
             </div>
           </div>
@@ -1278,7 +1086,7 @@
             </div>
             <div>
               <a href="https://gonullu.afad.gov.tr/Dokumanlar/SertifikaDogrulama" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Resmî Belgeyi Doğrula</span> &#8599;
+                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
               </a>
             </div>
           </div>
@@ -1291,7 +1099,7 @@
             </div>
             <div>
               <a href="https://gonullu.afad.gov.tr/Dokumanlar/SertifikaDogrulama" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Resmî Belgeyi Doğrula</span> &#8599;
+                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
               </a>
             </div>
           </div>
@@ -1304,7 +1112,7 @@
             </div>
             <div>
               <a href="https://gonullu.afad.gov.tr/Dokumanlar/SertifikaDogrulama" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Resmî Belgeyi Doğrula</span> &#8599;
+                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
               </a>
             </div>
           </div>
@@ -1317,7 +1125,7 @@
             </div>
             <div>
               <a href="https://drive.google.com/file/d/1e1wW9e3mR36xr9EpKoCqmxID7tGL60_9/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Resmî Belgeyi Doğrula</span> &#8599;
+                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
               </a>
             </div>
           </div>
@@ -1330,7 +1138,7 @@
             </div>
             <div>
               <a href="https://drive.google.com/file/d/11iT4HRCQaO0ZTgZ5TTdeFAVzd8_mIHfP/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Resmî Belgeyi Doğrula</span> &#8599;
+                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
               </a>
             </div>
           </div>
@@ -1343,7 +1151,7 @@
             </div>
             <div>
               <a href="https://drive.google.com/file/d/1qmKUIB1J8DtWW7y1NA5TgkBsZ0u_a54V/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Resmî Belgeyi Doğrula</span> &#8599;
+                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
               </a>
             </div>
           </div>
@@ -1356,7 +1164,7 @@
             </div>
             <div>
               <a href="https://drive.google.com/file/d/1XoHObihTikQg0vxLo2NcTHdev0T4P7PS/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Resmî Belgeyi Doğrula</span> &#8599;
+                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
               </a>
             </div>
           </div>
@@ -1369,7 +1177,7 @@
             </div>
             <div>
               <a href="https://drive.google.com/file/d/1nWqkjx7LvdpzxV0ogaFp9gl-G5pkiWDr/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Resmî Belgeyi Doğrula</span> &#8599;
+                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
               </a>
             </div>
           </div>
@@ -1382,7 +1190,7 @@
             </div>
             <div>
               <a href="https://www.turkiye.gov.tr/belge-dogrulama" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Resmî Belgeyi Doğrula</span> &#8599;
+                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
               </a>
             </div>
           </div>
@@ -1395,7 +1203,7 @@
             </div>
             <div>
               <a href="https://www.turkiye.gov.tr/kto-karatay-universitesi-sertifika-sorgulama" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Resmî Belgeyi Doğrula</span> &#8599;
+                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
               </a>
             </div>
           </div>
@@ -1408,7 +1216,7 @@
             </div>
             <div>
               <a href="https://www.btkakademi.gov.tr/portal/certificate/validate?certificateId=XV1hWZN2Ya" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Resmî Belgeyi Doğrula</span> &#8599;
+                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
               </a>
             </div>
           </div>
@@ -1421,7 +1229,7 @@
             </div>
             <div>
               <a href="https://www.btkakademi.gov.tr/portal/certificate/validate?certificateId=8jmhLXeXKq" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Resmî Belgeyi Doğrula</span> &#8599;
+                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
               </a>
             </div>
           </div>
@@ -1434,7 +1242,7 @@
             </div>
             <div>
               <a href="https://www.turkiye.gov.tr/belge-dogrulama?mobile" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Resmî Belgeyi Doğrula</span> &#8599;
+                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
               </a>
             </div>
           </div>
@@ -1447,17 +1255,17 @@
             </div>
             <div>
               <a href="https://www.iienstitu.com/sertifika-sorgulama/sertifika/146171059212" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Resmî Belgeyi Doğrula</span> &#8599;
+                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
               </a>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Official Footer -->
-      <footer class="doc-official-footer">
+      <!-- Footer -->
+      <footer class="doc-footer">
         <p data-i18n="footer-note">
-          Bu belge, Sertan Çubukcu'nun resmî internet portfolyosu (https://utrucce.github.io/alefportfolyo/) üzerinden üretilmiştir.
+          Bu belge, Sertan Çubukcu'nun internet portfolyosu (https://utrucce.github.io/alefportfolyo/) üzerinden üretilmiştir.
         </p>
       </footer>
 
@@ -1468,63 +1276,41 @@
     const i18nDict = {
       tr: {
         "portfolyoya-don": "Portfolyoya Dön",
-        "toolbar-title": "Sertan Çubukcu — Resmî Hâl Tercümesi Belgesi",
+        "toolbar-title": "Sertan Çubukcu Hâl Tercümesi",
         "canli-site": "Portfolyo Sitesi",
         "pdf-yazdir": "PDF İndir / Yazdır",
-        "official-republic": "TÜRKİYE CUMHURİYETİ",
-        "official-doc-title": "HÂL TERCÜMESİ VE RESMÎ ÖZGEÇMİŞ BELGESİ",
+        "doc-main-title": "Sertan Çubukcu Hâl Tercümesi",
         "location": "İstanbul, Türkiye",
         "sec-about": "HAKKINDA",
-        "sec-about-sub": "Özet & Meslekî Vizyon",
         "about-content": "Gelişime açık bir öğretmen adayı olarak; Türkçe Öğretmenliği alanında edindiğim lisans eğitimi sayesinde eğitim dünyasında uzmanlaşmayı hedefliyorum. Ayrıca gönüllü öğretmenlik tecrübem vesilesiyle modern eğitim tekniklerini ve yenilikçi yaklaşımları sınıf ortamına entegre edebilme becerim gelişmektedir. Çevrim içi ve fiziksel eğitim ortamlarındaki fırsatları takip ederek; sürekli gelişmeyi ve hayat boyu eğitim anlayışını benimsemekteyim. Farklı iş tecrübelerimden edindiğime göre; en çok insan odaklı ve insanlarla iletişime girdiğim işlerin bana uygun olduğunu ve insanlarla sağlıklı iletişim kurduğumda mutlu olduğumu fark ettim. Öğretmenlik mesleğinin gerektirdiği pedogojik uzmanlığa ek olarak; dijital yetkinlik için farklı eğitimler almaktayım. Aldığım eğitimleri beceriye dönüştürerek; insanlık için faydalı ürünler ve hizmetler üretmeyi amaçlamaktayım.",
-        "sec-portfolio": "RESMÎ PORTFOLYO & DİJİTAL ESERLER",
-        "sec-portfolio-sub": "Canlı İnternet Projeleri",
-        "portfolio-box-title": "ALΣF (Alef) Dijital Portfolyo ve Eserler Portalı",
-        "portfolio-box-desc": "Tüm sunî zekâ destekli eğitim projeleri, Android uygulamaları, 907 sayfalık Açıklamalı Ansiklopedik Mitoloji Sözlüğü, Google Play yayınları ve açık kaynak kod çalışmalarının yer aldığı resmî internet portfolyosu:",
-        "portfolio-btn-text": "Resmî Portfolyo Sitesini Ziyaret Et: https://utrucce.github.io/alefportfolyo/",
-        "sec-experience": "DENEYİM",
-        "sec-experience-sub": "8 Deneyim",
-        "sec-education": "EĞİTİM",
-        "sec-education-sub": "3 Eğitim",
+        "sec-portfolio": "PORTFOLYO",
+        "sec-experience": "DENEYİM (8)",
+        "sec-education": "EĞİTİM (3)",
         "sec-projects": "PROJELER & YAYINLAR",
-        "sec-projects-sub": "1 Proje • 1 Yayın",
-        "sec-volunteer": "GÖNÜLLÜ ÇALIŞMA",
-        "sec-volunteer-sub": "8 Gönüllü Çalışma",
-        "sec-certs": "LİSANSLAR VE SERTİFİKALAR",
-        "sec-certs-sub": "53 Resmî Sertifika & Yeterlilik Belgesi",
-        "verify-cert": "Resmî Belgeyi Doğrula",
+        "sec-volunteer": "GÖNÜLLÜ ÇALIŞMA (8)",
+        "sec-certs": "LİSANSLAR VE SERTİFİKALAR (53)",
+        "verify-cert": "Belgeyi Doğrula",
         "view-pub": "Yayını Göster (FlipHTML5)",
-        "footer-note": "Bu belge, Sertan Çubukcu'nun resmî internet portfolyosu (https://utrucce.github.io/alefportfolyo/) üzerinden üretilmiştir."
+        "footer-note": "Bu belge, Sertan Çubukcu'nun internet portfolyosu (https://utrucce.github.io/alefportfolyo/) üzerinden üretilmiştir."
       },
       en: {
         "portfolyoya-don": "Back to Portfolio",
-        "toolbar-title": "Sertan Çubukcu — Official Curriculum Vitae Document",
+        "toolbar-title": "Sertan Çubukcu Curriculum Vitae",
         "canli-site": "Portfolio Website",
         "pdf-yazdir": "Save as PDF / Print",
-        "official-republic": "REPUBLIC OF TÜRKİYE",
-        "official-doc-title": "CURRICULUM VITAE & OFFICIAL RESUME",
+        "doc-main-title": "Sertan Çubukcu Curriculum Vitae",
         "location": "Istanbul, Türkiye",
         "sec-about": "ABOUT",
-        "sec-about-sub": "Summary & Professional Vision",
         "about-content": "As an open-minded teacher candidate, I aim to specialize in the field of education thanks to my undergraduate degree in Turkish Language Teaching. Furthermore, through my volunteer teaching experience, my ability to integrate modern educational techniques and innovative approaches into the classroom environment continues to grow. By following opportunities in both online and physical learning environments, I embrace continuous self-improvement and lifelong learning. Based on my diverse work experiences, I have realized that human-centered roles involving direct interaction suit me best, and that establishing healthy communication with people brings me happiness. In addition to the pedagogical expertise required by the teaching profession, I pursue various training programs for digital competence. By transforming the training I receive into practical skills, I aim to produce beneficial products and services for humanity.",
-        "sec-portfolio": "OFFICIAL PORTFOLIO & DIGITAL WORKS",
-        "sec-portfolio-sub": "Live Web Projects",
-        "portfolio-box-title": "ALΣF (Alef) Digital Portfolio and Works Portal",
-        "portfolio-box-desc": "Official web portfolio featuring all AI-powered educational projects, Android applications, the 907-page Annotated Encyclopedic Mythology Dictionary, Google Play publications, and open-source codebases:",
-        "portfolio-btn-text": "Visit Official Portfolio Website: https://utrucce.github.io/alefportfolyo/",
-        "sec-experience": "EXPERIENCE",
-        "sec-experience-sub": "8 Experiences",
-        "sec-education": "EDUCATION",
-        "sec-education-sub": "3 Educations",
+        "sec-portfolio": "PORTFOLIO",
+        "sec-experience": "EXPERIENCE (8)",
+        "sec-education": "EDUCATION (3)",
         "sec-projects": "PROJECTS & PUBLICATIONS",
-        "sec-projects-sub": "1 Project • 1 Publication",
-        "sec-volunteer": "VOLUNTEER WORK",
-        "sec-volunteer-sub": "8 Volunteer Activities",
-        "sec-certs": "LICENSES & CERTIFICATIONS",
-        "sec-certs-sub": "53 Official Certificates & Credentials",
-        "verify-cert": "Verify Official Credential",
+        "sec-volunteer": "VOLUNTEER WORK (8)",
+        "sec-certs": "LICENSES & CERTIFICATIONS (53)",
+        "verify-cert": "Verify Credential",
         "view-pub": "View Publication (FlipHTML5)",
-        "footer-note": "This document was generated from the official web portfolio of Sertan Çubukcu (https://utrucce.github.io/alefportfolyo/)."
+        "footer-note": "This document was generated from the web portfolio of Sertan Çubukcu (https://utrucce.github.io/alefportfolyo/)."
       }
     };
 
@@ -1537,8 +1323,8 @@
       document.documentElement.lang = lang;
 
       document.title = (lang === 'en')
-        ? 'Sertan Çubukcu — Curriculum Vitae Document'
-        : 'Sertan Çubukcu — Hâl Tercümesi Belgesi';
+        ? 'Sertan Çubukcu Curriculum Vitae'
+        : 'Sertan Çubukcu Hâl Tercümesi';
 
       const btn = document.getElementById('langToggleBtn');
       if (btn) {
