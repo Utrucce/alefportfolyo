@@ -23,13 +23,13 @@
       line-height: 1.5;
     }
     a {
-      color: #0044cc !important;
-      text-decoration: underline;
+      color: #0033cc !important;
+      text-decoration: underline !important;
       cursor: pointer;
       pointer-events: auto;
     }
     a:hover {
-      color: #002288 !important;
+      color: #001188 !important;
     }
 
     /* Screen Floating Toolbar */
@@ -56,7 +56,7 @@
       gap: 6px;
       background: rgba(255, 255, 255, 0.1);
       color: #ffffff !important;
-      text-decoration: none;
+      text-decoration: none !important;
       padding: 6px 14px;
       border-radius: 4px;
       font-size: 11pt !important;
@@ -111,17 +111,14 @@
       letter-spacing: 0.5px;
     }
     .doc-contact-row {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
       font-size: 12pt !important;
       color: #000000;
+      line-height: 1.6;
     }
     .doc-contact-row a {
-      color: #0044cc !important;
+      color: #0033cc !important;
       font-weight: bold;
+      word-break: break-all;
     }
 
     /* Sections */
@@ -155,21 +152,21 @@
       margin-bottom: 4px;
     }
     .portfolio-simple-link {
-      display: inline-block;
+      display: inline !important;
       font-size: 12pt !important;
       font-weight: bold;
-      color: #0044cc !important;
-      text-decoration: underline;
+      color: #0033cc !important;
+      text-decoration: underline !important;
+      word-break: break-all;
     }
 
     /* Timeline entries */
     .timeline-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      display: block;
     }
     .timeline-entry {
       padding-bottom: 8px;
+      margin-bottom: 8px;
       border-bottom: 1px dotted #cbd5e1;
       page-break-inside: avoid;
       break-inside: avoid;
@@ -178,14 +175,11 @@
     .timeline-entry:last-child {
       border-bottom: none;
       padding-bottom: 0;
+      margin-bottom: 0;
     }
     .entry-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 8px;
       margin-bottom: 2px;
+      display: block !important;
     }
     .entry-role {
       font-size: 12pt !important;
@@ -195,7 +189,8 @@
     .entry-date {
       font-size: 11pt !important;
       font-style: italic;
-      color: #000000;
+      color: #334155;
+      margin-left: 8px;
     }
     .entry-org {
       font-size: 12pt !important;
@@ -212,26 +207,21 @@
       overflow: visible !important;
     }
 
-    /* Certificates Grid */
+    /* Certificates List */
     .cert-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 4px;
+      display: block;
     }
     .cert-card {
       background: #ffffff;
-      border: 1px solid #d1d5db;
-      padding: 6px 10px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 4px;
+      border: 1px solid #cbd5e1;
+      padding: 8px 12px;
+      margin-bottom: 8px;
       page-break-inside: avoid;
       break-inside: avoid;
+      display: block !important;
     }
     .cert-title {
-      font-size: 11pt !important;
+      font-size: 11.5pt !important;
       font-weight: bold !important;
       color: #000000;
       line-height: 1.35;
@@ -244,19 +234,29 @@
     }
     .cert-meta {
       font-size: 10.5pt !important;
-      color: #334155;
+      color: #475569;
     }
     .cert-id {
       font-size: 10pt !important;
-      color: #334155;
+      color: #475569;
+      font-family: monospace;
     }
-    .cert-link {
-      display: inline-block !important;
-      font-size: 11pt !important;
+    .cert-link-box {
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+    .cert-link-label {
+      font-size: 10.5pt !important;
       font-weight: bold;
-      color: #0044cc !important;
-      text-decoration: underline;
-      margin-top: 2px;
+      color: #000000;
+      margin-right: 4px;
+    }
+    .cert-url-link {
+      display: inline !important;
+      font-size: 10.5pt !important;
+      color: #0033cc !important;
+      text-decoration: underline !important;
+      word-break: break-all;
     }
 
     /* Footer */
@@ -270,7 +270,7 @@
       color: #334155;
     }
 
-    /* Print rules */
+    /* Print rules - 100% Pure Block Layout to Guarantee Working PDF Links */
     @media print {
       html, body {
         background: #ffffff !important;
@@ -296,17 +296,26 @@
       .section-title {
         border-bottom: 1.5px solid #000000 !important;
       }
+      .cert-grid {
+        display: block !important;
+      }
       .cert-card {
         border: 1px solid #9ca3af !important;
+        margin-bottom: 8px !important;
+        padding: 6px 10px !important;
         break-inside: avoid !important;
         page-break-inside: avoid !important;
+        display: block !important;
       }
       a {
-        color: #0044cc !important;
+        color: #0033cc !important;
         text-decoration: underline !important;
+        display: inline !important;
       }
-      .cert-link {
-        color: #0044cc !important;
+      .cert-url-link, .portfolio-simple-link {
+        color: #0033cc !important;
+        text-decoration: underline !important;
+        display: inline !important;
       }
     }
   </style>
@@ -342,8 +351,8 @@
       <header class="doc-main-header">
         <h1 data-i18n="doc-main-title">Sertan Çubukcu Hâl Tercümesi</h1>
         <div class="doc-contact-row">
-          <span>📍 <span data-i18n="location">İstanbul, Türkiye</span></span>
-          <span>📧 <a href="mailto:sertancubukcu@gmail.com">sertancubukcu@gmail.com</a></span>
+          <span>📍 <span data-i18n="location">İstanbul, Türkiye</span></span> &nbsp;•&nbsp;
+          <span>📧 <a href="mailto:sertancubukcu@gmail.com">sertancubukcu@gmail.com</a></span> &nbsp;•&nbsp;
           <span>🌐 <a href="https://utrucce.github.io/alefportfolyo/" target="_blank" rel="noopener noreferrer">https://utrucce.github.io/alefportfolyo/</a></span>
         </div>
       </header>
@@ -360,9 +369,7 @@
       <section class="doc-section">
         <h2 class="section-title" data-i18n="sec-portfolio">PORTFOLYO</h2>
         <div class="portfolio-simple-box">
-          <a href="https://utrucce.github.io/alefportfolyo/" target="_blank" rel="noopener noreferrer" class="portfolio-simple-link">
-            🌐 https://utrucce.github.io/alefportfolyo/ &#8599;
-          </a>
+          <span>🌐 </span><a href="https://utrucce.github.io/alefportfolyo/" target="_blank" rel="noopener noreferrer" class="portfolio-simple-link">https://utrucce.github.io/alefportfolyo/</a>
         </div>
       </section>
 
@@ -487,9 +494,8 @@
             </div>
             <div class="entry-org" data-tr="Yayınlar & Eserler" data-en="Publications & Works">Yayınlar &amp; Eserler</div>
             <div style="margin-top: 4px;">
-              <a href="https://online.fliphtml5.com/xswkx/daby/#p=1" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📖 <span data-i18n="view-pub">Yayını Göster (FlipHTML5)</span> &#8599;
-              </a>
+              <span>📖 <span data-i18n="view-pub-label">Yayın Bağlantısı:</span> </span>
+              <a href="https://online.fliphtml5.com/xswkx/daby/#p=1" target="_blank" rel="noopener noreferrer" class="cert-url-link">https://online.fliphtml5.com/xswkx/daby/#p=1</a>
             </div>
           </div>
         </div>
@@ -571,692 +577,533 @@
         <h2 class="section-title" data-i18n="sec-certs">LİSANSLAR VE SERTİFİKALAR (53)</h2>
         <div class="cert-grid">
           <div class="cert-card">
-            <div>
-              <div class="cert-title" data-tr="Gönüllü Eğitmen Sertifikası" data-en="Volunteer Instructor Certificate">Gönüllü Eğitmen Sertifikası</div>
-              <div class="cert-issuer" data-tr="Okul Destek Derneği" data-en="School Support Association (Okul Destek Derneği)">Okul Destek Derneği</div>
-              <div class="cert-meta" data-tr="May 2026 tarihinde verildi" data-en="May 2026 tarihinde verildi">May 2026 tarihinde verildi</div>
+            <div class="cert-title" data-tr="Gönüllü Eğitmen Sertifikası" data-en="Volunteer Instructor Certificate">Gönüllü Eğitmen Sertifikası</div>
+            <div class="cert-issuer" data-tr="Okul Destek Derneği" data-en="School Support Association (Okul Destek Derneği)">Okul Destek Derneği</div>
+            <div class="cert-meta" data-tr="May 2026 tarihinde verildi" data-en="May 2026 tarihinde verildi">May 2026 tarihinde verildi</div>
               <div class="cert-id" data-tr="Yeterlilik Kimliği 49350264773841" data-en="Yeterlilik Kimliği 49350264773841">Yeterlilik Kimliği 49350264773841</div>
-            </div>
-            <div>
-              <a href="https://verified.sertifier.com/tr/verify/49350264773841/" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
-              </a>
+            <div class="cert-link-box">
+              <span class="cert-link-label" data-i18n="verify-label">Bağlantı:</span>
+              <a href="https://verified.sertifier.com/tr/verify/49350264773841/" target="_blank" rel="noopener noreferrer" class="cert-url-link">https://verified.sertifier.com/tr/verify/49350264773841/</a>
             </div>
           </div>
           <div class="cert-card">
-            <div>
-              <div class="cert-title" data-tr="YetGen Öğretmen Eğitim Programı TR" data-en="YetGen Teacher Training Program TR">YetGen Öğretmen Eğitim Programı TR</div>
-              <div class="cert-issuer" data-tr="Yetkin Gençler" data-en="Yetkin Gençler (Competent Youth)">Yetkin Gençler</div>
-              <div class="cert-meta" data-tr="May 2025 tarihinde verildi" data-en="May 2025 tarihinde verildi">May 2025 tarihinde verildi</div>
+            <div class="cert-title" data-tr="YetGen Öğretmen Eğitim Programı TR" data-en="YetGen Teacher Training Program TR">YetGen Öğretmen Eğitim Programı TR</div>
+            <div class="cert-issuer" data-tr="Yetkin Gençler" data-en="Yetkin Gençler (Competent Youth)">Yetkin Gençler</div>
+            <div class="cert-meta" data-tr="May 2025 tarihinde verildi" data-en="May 2025 tarihinde verildi">May 2025 tarihinde verildi</div>
               <div class="cert-id" data-tr="Yeterlilik Kimliği 04142718902019" data-en="Yeterlilik Kimliği 04142718902019">Yeterlilik Kimliği 04142718902019</div>
-            </div>
-            <div>
-              <a href="https://verified.sertifier.com/tr/verify/04142718902019/" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
-              </a>
+            <div class="cert-link-box">
+              <span class="cert-link-label" data-i18n="verify-label">Bağlantı:</span>
+              <a href="https://verified.sertifier.com/tr/verify/04142718902019/" target="_blank" rel="noopener noreferrer" class="cert-url-link">https://verified.sertifier.com/tr/verify/04142718902019/</a>
             </div>
           </div>
           <div class="cert-card">
-            <div>
-              <div class="cert-title" data-tr="Eğitimde Farklılaştırma Stratejileri" data-en="Differentiation Strategies in Education">Eğitimde Farklılaştırma Stratejileri</div>
-              <div class="cert-issuer" data-tr="Enstitü Sosyal" data-en="Enstitü Sosyal (Social Institute)">Enstitü Sosyal</div>
-              <div class="cert-meta" data-tr="Mar 2025 tarihinde verildi" data-en="Mar 2025 tarihinde verildi">Mar 2025 tarihinde verildi</div>
+            <div class="cert-title" data-tr="Eğitimde Farklılaştırma Stratejileri" data-en="Differentiation Strategies in Education">Eğitimde Farklılaştırma Stratejileri</div>
+            <div class="cert-issuer" data-tr="Enstitü Sosyal" data-en="Enstitü Sosyal (Social Institute)">Enstitü Sosyal</div>
+            <div class="cert-meta" data-tr="Mar 2025 tarihinde verildi" data-en="Mar 2025 tarihinde verildi">Mar 2025 tarihinde verildi</div>
 
-            </div>
-            <div>
-              <a href="https://drive.google.com/file/d/1Qym0PqHEQFKew5OJJJvjGwAgTR2QBkft/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
-              </a>
+            <div class="cert-link-box">
+              <span class="cert-link-label" data-i18n="verify-label">Bağlantı:</span>
+              <a href="https://drive.google.com/file/d/1Qym0PqHEQFKew5OJJJvjGwAgTR2QBkft/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-url-link">https://drive.google.com/file/d/1Qym0PqHEQFKew5OJJJvjGwAgTR2QBkft/view?usp=sharing</a>
             </div>
           </div>
           <div class="cert-card">
-            <div>
-              <div class="cert-title" data-tr="Nitelikli Eğitim, BM Kalkınma Hedefleri" data-en="Quality Education, UN Sustainable Development Goals">Nitelikli Eğitim, BM Kalkınma Hedefleri</div>
-              <div class="cert-issuer" data-tr="HydRob 10185" data-en="HydRob 10185">HydRob 10185</div>
-              <div class="cert-meta" data-tr="Mar 2025 tarihinde verildi" data-en="Mar 2025 tarihinde verildi">Mar 2025 tarihinde verildi</div>
+            <div class="cert-title" data-tr="Nitelikli Eğitim, BM Kalkınma Hedefleri" data-en="Quality Education, UN Sustainable Development Goals">Nitelikli Eğitim, BM Kalkınma Hedefleri</div>
+            <div class="cert-issuer" data-tr="HydRob 10185" data-en="HydRob 10185">HydRob 10185</div>
+            <div class="cert-meta" data-tr="Mar 2025 tarihinde verildi" data-en="Mar 2025 tarihinde verildi">Mar 2025 tarihinde verildi</div>
 
-            </div>
-            <div>
-              <a href="https://drive.google.com/file/d/1LR3KHDEfDNrH2Lw-bsqbDghUZ7eHk9Zb/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
-              </a>
+            <div class="cert-link-box">
+              <span class="cert-link-label" data-i18n="verify-label">Bağlantı:</span>
+              <a href="https://drive.google.com/file/d/1LR3KHDEfDNrH2Lw-bsqbDghUZ7eHk9Zb/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-url-link">https://drive.google.com/file/d/1LR3KHDEfDNrH2Lw-bsqbDghUZ7eHk9Zb/view?usp=sharing</a>
             </div>
           </div>
           <div class="cert-card">
-            <div>
-              <div class="cert-title" data-tr="Eğitimde Oyunlaştırma ve İnternet 2.0 Araçları" data-en="Gamification in Education and Web 2.0 Tools">Eğitimde Oyunlaştırma ve İnternet 2.0 Araçları</div>
-              <div class="cert-issuer" data-tr="BTK Akademi" data-en="BTK Academy">BTK Akademi</div>
-              <div class="cert-meta" data-tr="Şub 2025 tarihinde verildi" data-en="Şub 2025 tarihinde verildi">Şub 2025 tarihinde verildi</div>
+            <div class="cert-title" data-tr="Eğitimde Oyunlaştırma ve İnternet 2.0 Araçları" data-en="Gamification in Education and Web 2.0 Tools">Eğitimde Oyunlaştırma ve İnternet 2.0 Araçları</div>
+            <div class="cert-issuer" data-tr="BTK Akademi" data-en="BTK Academy">BTK Akademi</div>
+            <div class="cert-meta" data-tr="Şub 2025 tarihinde verildi" data-en="Şub 2025 tarihinde verildi">Şub 2025 tarihinde verildi</div>
               <div class="cert-id" data-tr="Yeterlilik Kimliği gK2hozDpz6" data-en="Yeterlilik Kimliği gK2hozDpz6">Yeterlilik Kimliği gK2hozDpz6</div>
-            </div>
-            <div>
-              <a href="https://drive.google.com/file/d/1tPR0f1hv9QOMhnh3eF6_Ceq7E5k8wUPA/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
-              </a>
+            <div class="cert-link-box">
+              <span class="cert-link-label" data-i18n="verify-label">Bağlantı:</span>
+              <a href="https://drive.google.com/file/d/1tPR0f1hv9QOMhnh3eF6_Ceq7E5k8wUPA/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-url-link">https://drive.google.com/file/d/1tPR0f1hv9QOMhnh3eF6_Ceq7E5k8wUPA/view?usp=sharing</a>
             </div>
           </div>
           <div class="cert-card">
-            <div>
-              <div class="cert-title" data-tr="Educast İnternational Confererence 2025" data-en="Educast International Conference 2025">Educast İnternational Confererence 2025</div>
-              <div class="cert-issuer" data-tr="Educast International" data-en="Educast International">Educast International</div>
-              <div class="cert-meta" data-tr="Şub 2025 tarihinde verildi" data-en="Şub 2025 tarihinde verildi">Şub 2025 tarihinde verildi</div>
+            <div class="cert-title" data-tr="Educast İnternational Confererence 2025" data-en="Educast International Conference 2025">Educast İnternational Confererence 2025</div>
+            <div class="cert-issuer" data-tr="Educast International" data-en="Educast International">Educast International</div>
+            <div class="cert-meta" data-tr="Şub 2025 tarihinde verildi" data-en="Şub 2025 tarihinde verildi">Şub 2025 tarihinde verildi</div>
 
-            </div>
-            <div>
-              <a href="https://drive.google.com/file/d/10D2ipZf65-1PE0JykV-6DYdXCY1KvQG0/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
-              </a>
+            <div class="cert-link-box">
+              <span class="cert-link-label" data-i18n="verify-label">Bağlantı:</span>
+              <a href="https://drive.google.com/file/d/10D2ipZf65-1PE0JykV-6DYdXCY1KvQG0/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-url-link">https://drive.google.com/file/d/10D2ipZf65-1PE0JykV-6DYdXCY1KvQG0/view?usp=sharing</a>
             </div>
           </div>
           <div class="cert-card">
-            <div>
-              <div class="cert-title" data-tr="#Iamremarkable" data-en="#Iamremarkable">#Iamremarkable</div>
-              <div class="cert-issuer" data-tr="Rmrkblty" data-en="Rmrkblty">Rmrkblty</div>
-              <div class="cert-meta" data-tr="Şub 2025 tarihinde verildi" data-en="Şub 2025 tarihinde verildi">Şub 2025 tarihinde verildi</div>
+            <div class="cert-title" data-tr="#Iamremarkable" data-en="#Iamremarkable">#Iamremarkable</div>
+            <div class="cert-issuer" data-tr="Rmrkblty" data-en="Rmrkblty">Rmrkblty</div>
+            <div class="cert-meta" data-tr="Şub 2025 tarihinde verildi" data-en="Şub 2025 tarihinde verildi">Şub 2025 tarihinde verildi</div>
 
-            </div>
-            <div>
-              <a href="https://drive.google.com/file/d/1E41FM6VL86acmli8cIwdwJWYXMJiCMtJ/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
-              </a>
+            <div class="cert-link-box">
+              <span class="cert-link-label" data-i18n="verify-label">Bağlantı:</span>
+              <a href="https://drive.google.com/file/d/1E41FM6VL86acmli8cIwdwJWYXMJiCMtJ/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-url-link">https://drive.google.com/file/d/1E41FM6VL86acmli8cIwdwJWYXMJiCMtJ/view?usp=sharing</a>
             </div>
           </div>
           <div class="cert-card">
-            <div>
-              <div class="cert-title" data-tr="Veri Bilimi İçin Temel İstatistik" data-en="Fundamental Statistics for Data Science">Veri Bilimi İçin Temel İstatistik</div>
-              <div class="cert-issuer" data-tr="BTK Akademi" data-en="BTK Academy">BTK Akademi</div>
-              <div class="cert-meta" data-tr="Oca 2025 tarihinde verildi" data-en="Oca 2025 tarihinde verildi">Oca 2025 tarihinde verildi</div>
+            <div class="cert-title" data-tr="Veri Bilimi İçin Temel İstatistik" data-en="Fundamental Statistics for Data Science">Veri Bilimi İçin Temel İstatistik</div>
+            <div class="cert-issuer" data-tr="BTK Akademi" data-en="BTK Academy">BTK Akademi</div>
+            <div class="cert-meta" data-tr="Oca 2025 tarihinde verildi" data-en="Oca 2025 tarihinde verildi">Oca 2025 tarihinde verildi</div>
               <div class="cert-id" data-tr="Yeterlilik Kimliği MAZUN0OzMX" data-en="Yeterlilik Kimliği MAZUN0OzMX">Yeterlilik Kimliği MAZUN0OzMX</div>
-            </div>
-            <div>
-              <a href="https://drive.google.com/file/d/16Z6bvRiWAJogQW8uyTbEae4BG0zn64PG/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
-              </a>
+            <div class="cert-link-box">
+              <span class="cert-link-label" data-i18n="verify-label">Bağlantı:</span>
+              <a href="https://drive.google.com/file/d/16Z6bvRiWAJogQW8uyTbEae4BG0zn64PG/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-url-link">https://drive.google.com/file/d/16Z6bvRiWAJogQW8uyTbEae4BG0zn64PG/view?usp=sharing</a>
             </div>
           </div>
           <div class="cert-card">
-            <div>
-              <div class="cert-title" data-tr="Oyun Terapisi Eğitimi" data-en="Play Therapy Training">Oyun Terapisi Eğitimi</div>
-              <div class="cert-issuer" data-tr="İstanbul İşletme Enstitüsü" data-en="Istanbul Institute of Business">İstanbul İşletme Enstitüsü</div>
-              <div class="cert-meta" data-tr="Oca 2025 tarihinde verildi" data-en="Oca 2025 tarihinde verildi">Oca 2025 tarihinde verildi</div>
+            <div class="cert-title" data-tr="Oyun Terapisi Eğitimi" data-en="Play Therapy Training">Oyun Terapisi Eğitimi</div>
+            <div class="cert-issuer" data-tr="İstanbul İşletme Enstitüsü" data-en="Istanbul Institute of Business">İstanbul İşletme Enstitüsü</div>
+            <div class="cert-meta" data-tr="Oca 2025 tarihinde verildi" data-en="Oca 2025 tarihinde verildi">Oca 2025 tarihinde verildi</div>
               <div class="cert-id" data-tr="Yeterlilik Kimliği 146171037492" data-en="Yeterlilik Kimliği 146171037492">Yeterlilik Kimliği 146171037492</div>
-            </div>
-            <div>
-              <a href="https://www.iienstitu.com/sertifika-sorgulama/sertifika/146171037492" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
-              </a>
+            <div class="cert-link-box">
+              <span class="cert-link-label" data-i18n="verify-label">Bağlantı:</span>
+              <a href="https://www.iienstitu.com/sertifika-sorgulama/sertifika/146171037492" target="_blank" rel="noopener noreferrer" class="cert-url-link">https://www.iienstitu.com/sertifika-sorgulama/sertifika/146171037492</a>
             </div>
           </div>
           <div class="cert-card">
-            <div>
-              <div class="cert-title" data-tr="Microsoft Word Temelleri" data-en="Microsoft Word Fundamentals">Microsoft Word Temelleri</div>
-              <div class="cert-issuer" data-tr="BTK Akademi" data-en="BTK Academy">BTK Akademi</div>
-              <div class="cert-meta" data-tr="Oca 2025 tarihinde verildi" data-en="Oca 2025 tarihinde verildi">Oca 2025 tarihinde verildi</div>
+            <div class="cert-title" data-tr="Microsoft Word Temelleri" data-en="Microsoft Word Fundamentals">Microsoft Word Temelleri</div>
+            <div class="cert-issuer" data-tr="BTK Akademi" data-en="BTK Academy">BTK Akademi</div>
+            <div class="cert-meta" data-tr="Oca 2025 tarihinde verildi" data-en="Oca 2025 tarihinde verildi">Oca 2025 tarihinde verildi</div>
               <div class="cert-id" data-tr="Yeterlilik Kimliği VP1cJP04eE" data-en="Yeterlilik Kimliği VP1cJP04eE">Yeterlilik Kimliği VP1cJP04eE</div>
-            </div>
-            <div>
-              <a href="https://drive.google.com/file/d/19lOhcN8F21XKCQ4jGwZ7C54Cg4LAUjeL/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
-              </a>
+            <div class="cert-link-box">
+              <span class="cert-link-label" data-i18n="verify-label">Bağlantı:</span>
+              <a href="https://drive.google.com/file/d/19lOhcN8F21XKCQ4jGwZ7C54Cg4LAUjeL/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-url-link">https://drive.google.com/file/d/19lOhcN8F21XKCQ4jGwZ7C54Cg4LAUjeL/view?usp=sharing</a>
             </div>
           </div>
           <div class="cert-card">
-            <div>
-              <div class="cert-title" data-tr="Components of Effective Learning" data-en="Components of Effective Learning">Components of Effective Learning</div>
-              <div class="cert-issuer" data-tr="LinkedIn" data-en="LinkedIn">LinkedIn</div>
-              <div class="cert-meta" data-tr="Oca 2025 tarihinde verildi" data-en="Oca 2025 tarihinde verildi">Oca 2025 tarihinde verildi</div>
+            <div class="cert-title" data-tr="Components of Effective Learning" data-en="Components of Effective Learning">Components of Effective Learning</div>
+            <div class="cert-issuer" data-tr="LinkedIn" data-en="LinkedIn">LinkedIn</div>
+            <div class="cert-meta" data-tr="Oca 2025 tarihinde verildi" data-en="Oca 2025 tarihinde verildi">Oca 2025 tarihinde verildi</div>
 
-            </div>
-            <div>
-              <a href="https://drive.google.com/file/d/1EO7Ce2abw5cGmH9vAFttzax7yE8Yuq0d/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
-              </a>
+            <div class="cert-link-box">
+              <span class="cert-link-label" data-i18n="verify-label">Bağlantı:</span>
+              <a href="https://drive.google.com/file/d/1EO7Ce2abw5cGmH9vAFttzax7yE8Yuq0d/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="cert-url-link">https://drive.google.com/file/d/1EO7Ce2abw5cGmH9vAFttzax7yE8Yuq0d/view?usp=drivesdk</a>
             </div>
           </div>
           <div class="cert-card">
-            <div>
-              <div class="cert-title" data-tr="Active Listening: The Secret to Effective Communication" data-en="Active Listening: The Secret to Effective Communication">Active Listening: The Secret to Effective Communication</div>
-              <div class="cert-issuer" data-tr="LinkedIn" data-en="LinkedIn">LinkedIn</div>
-              <div class="cert-meta" data-tr="Oca 2025 tarihinde verildi" data-en="Oca 2025 tarihinde verildi">Oca 2025 tarihinde verildi</div>
+            <div class="cert-title" data-tr="Active Listening: The Secret to Effective Communication" data-en="Active Listening: The Secret to Effective Communication">Active Listening: The Secret to Effective Communication</div>
+            <div class="cert-issuer" data-tr="LinkedIn" data-en="LinkedIn">LinkedIn</div>
+            <div class="cert-meta" data-tr="Oca 2025 tarihinde verildi" data-en="Oca 2025 tarihinde verildi">Oca 2025 tarihinde verildi</div>
 
-            </div>
-            <div>
-              <a href="https://drive.google.com/file/d/1DReTgL3tryhBXHapgjf-vx7NOdxZi4AW/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
-              </a>
+            <div class="cert-link-box">
+              <span class="cert-link-label" data-i18n="verify-label">Bağlantı:</span>
+              <a href="https://drive.google.com/file/d/1DReTgL3tryhBXHapgjf-vx7NOdxZi4AW/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="cert-url-link">https://drive.google.com/file/d/1DReTgL3tryhBXHapgjf-vx7NOdxZi4AW/view?usp=drivesdk</a>
             </div>
           </div>
           <div class="cert-card">
-            <div>
-              <div class="cert-title" data-tr="Etkili Sunum Teknikleri" data-en="Effective Presentation Techniques">Etkili Sunum Teknikleri</div>
-              <div class="cert-issuer" data-tr="İGEDER İstanbul Gönüllü Eğitimciler Derneği" data-en="İGEDER Istanbul Volunteer Educators Association">İGEDER İstanbul Gönüllü Eğitimciler Derneği</div>
-              <div class="cert-meta" data-tr="Oca 2025 tarihinde verildi" data-en="Oca 2025 tarihinde verildi">Oca 2025 tarihinde verildi</div>
+            <div class="cert-title" data-tr="Etkili Sunum Teknikleri" data-en="Effective Presentation Techniques">Etkili Sunum Teknikleri</div>
+            <div class="cert-issuer" data-tr="İGEDER İstanbul Gönüllü Eğitimciler Derneği" data-en="İGEDER Istanbul Volunteer Educators Association">İGEDER İstanbul Gönüllü Eğitimciler Derneği</div>
+            <div class="cert-meta" data-tr="Oca 2025 tarihinde verildi" data-en="Oca 2025 tarihinde verildi">Oca 2025 tarihinde verildi</div>
 
-            </div>
-            <div>
-              <a href="https://drive.google.com/file/d/19pMxtblMYHJPHceixdfxEv6qjwNXyxY-/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
-              </a>
+            <div class="cert-link-box">
+              <span class="cert-link-label" data-i18n="verify-label">Bağlantı:</span>
+              <a href="https://drive.google.com/file/d/19pMxtblMYHJPHceixdfxEv6qjwNXyxY-/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-url-link">https://drive.google.com/file/d/19pMxtblMYHJPHceixdfxEv6qjwNXyxY-/view?usp=sharing</a>
             </div>
           </div>
           <div class="cert-card">
-            <div>
-              <div class="cert-title" data-tr="Canva Dijital Öğretmenler Zirvesi" data-en="Canva Digital Teachers Summit">Canva Dijital Öğretmenler Zirvesi</div>
-              <div class="cert-issuer" data-tr="Etkin Kampüs" data-en="Etkin Kampüs">Etkin Kampüs</div>
-              <div class="cert-meta" data-tr="Ara 2024 tarihinde verildi" data-en="Ara 2024 tarihinde verildi">Ara 2024 tarihinde verildi</div>
+            <div class="cert-title" data-tr="Canva Dijital Öğretmenler Zirvesi" data-en="Canva Digital Teachers Summit">Canva Dijital Öğretmenler Zirvesi</div>
+            <div class="cert-issuer" data-tr="Etkin Kampüs" data-en="Etkin Kampüs">Etkin Kampüs</div>
+            <div class="cert-meta" data-tr="Ara 2024 tarihinde verildi" data-en="Ara 2024 tarihinde verildi">Ara 2024 tarihinde verildi</div>
               <div class="cert-id" data-tr="Yeterlilik Kimliği DC-eYNbjKwY" data-en="Yeterlilik Kimliği DC-eYNbjKwY">Yeterlilik Kimliği DC-eYNbjKwY</div>
-            </div>
-            <div>
-              <a href="https://drive.google.com/file/d/1y8DgzB3dqQcm9ZVIlF8bAuP7dKaTRqk_/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
-              </a>
+            <div class="cert-link-box">
+              <span class="cert-link-label" data-i18n="verify-label">Bağlantı:</span>
+              <a href="https://drive.google.com/file/d/1y8DgzB3dqQcm9ZVIlF8bAuP7dKaTRqk_/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-url-link">https://drive.google.com/file/d/1y8DgzB3dqQcm9ZVIlF8bAuP7dKaTRqk_/view?usp=sharing</a>
             </div>
           </div>
           <div class="cert-card">
-            <div>
-              <div class="cert-title" data-tr="Zaman Yönetimi" data-en="Time Management">Zaman Yönetimi</div>
-              <div class="cert-issuer" data-tr="İstanbul İşletme Enstitüsü" data-en="Istanbul Institute of Business">İstanbul İşletme Enstitüsü</div>
-              <div class="cert-meta" data-tr="Ara 2024 tarihinde verildi" data-en="Ara 2024 tarihinde verildi">Ara 2024 tarihinde verildi</div>
+            <div class="cert-title" data-tr="Zaman Yönetimi" data-en="Time Management">Zaman Yönetimi</div>
+            <div class="cert-issuer" data-tr="İstanbul İşletme Enstitüsü" data-en="Istanbul Institute of Business">İstanbul İşletme Enstitüsü</div>
+            <div class="cert-meta" data-tr="Ara 2024 tarihinde verildi" data-en="Ara 2024 tarihinde verildi">Ara 2024 tarihinde verildi</div>
               <div class="cert-id" data-tr="Yeterlilik Kimliği 146171017202" data-en="Yeterlilik Kimliği 146171017202">Yeterlilik Kimliği 146171017202</div>
-            </div>
-            <div>
-              <a href="https://www.iienstitu.com/sertifika-sorgulama/sertifika/146171017202" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
-              </a>
+            <div class="cert-link-box">
+              <span class="cert-link-label" data-i18n="verify-label">Bağlantı:</span>
+              <a href="https://www.iienstitu.com/sertifika-sorgulama/sertifika/146171017202" target="_blank" rel="noopener noreferrer" class="cert-url-link">https://www.iienstitu.com/sertifika-sorgulama/sertifika/146171017202</a>
             </div>
           </div>
           <div class="cert-card">
-            <div>
-              <div class="cert-title" data-tr="Öğretmenin Psikolojik Dayanıklılığı" data-en="Psychological Resilience of the Teacher">Öğretmenin Psikolojik Dayanıklılığı</div>
-              <div class="cert-issuer" data-tr="İGEDER İstanbul Gönüllü Eğitimciler Derneği" data-en="İGEDER Istanbul Volunteer Educators Association">İGEDER İstanbul Gönüllü Eğitimciler Derneği</div>
-              <div class="cert-meta" data-tr="Ara 2024 tarihinde verildi" data-en="Ara 2024 tarihinde verildi">Ara 2024 tarihinde verildi</div>
+            <div class="cert-title" data-tr="Öğretmenin Psikolojik Dayanıklılığı" data-en="Psychological Resilience of the Teacher">Öğretmenin Psikolojik Dayanıklılığı</div>
+            <div class="cert-issuer" data-tr="İGEDER İstanbul Gönüllü Eğitimciler Derneği" data-en="İGEDER Istanbul Volunteer Educators Association">İGEDER İstanbul Gönüllü Eğitimciler Derneği</div>
+            <div class="cert-meta" data-tr="Ara 2024 tarihinde verildi" data-en="Ara 2024 tarihinde verildi">Ara 2024 tarihinde verildi</div>
 
-            </div>
-            <div>
-              <a href="https://drive.google.com/file/d/1WS4huzjkB-GtFymkLUyxnt3Ku3jXv1jA/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
-              </a>
+            <div class="cert-link-box">
+              <span class="cert-link-label" data-i18n="verify-label">Bağlantı:</span>
+              <a href="https://drive.google.com/file/d/1WS4huzjkB-GtFymkLUyxnt3Ku3jXv1jA/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-url-link">https://drive.google.com/file/d/1WS4huzjkB-GtFymkLUyxnt3Ku3jXv1jA/view?usp=sharing</a>
             </div>
           </div>
           <div class="cert-card">
-            <div>
-              <div class="cert-title" data-tr="Geleceğin Öğretmen Zirvesi '24" data-en="Teacher of the Future Summit '24">Geleceğin Öğretmen Zirvesi '24</div>
-              <div class="cert-issuer" data-tr="İGEDER İstanbul Gönüllü Eğitimciler Derneği" data-en="İGEDER Istanbul Volunteer Educators Association">İGEDER İstanbul Gönüllü Eğitimciler Derneği</div>
-              <div class="cert-meta" data-tr="Kas 2024 tarihinde verildi" data-en="Kas 2024 tarihinde verildi">Kas 2024 tarihinde verildi</div>
+            <div class="cert-title" data-tr="Geleceğin Öğretmen Zirvesi '24" data-en="Teacher of the Future Summit '24">Geleceğin Öğretmen Zirvesi '24</div>
+            <div class="cert-issuer" data-tr="İGEDER İstanbul Gönüllü Eğitimciler Derneği" data-en="İGEDER Istanbul Volunteer Educators Association">İGEDER İstanbul Gönüllü Eğitimciler Derneği</div>
+            <div class="cert-meta" data-tr="Kas 2024 tarihinde verildi" data-en="Kas 2024 tarihinde verildi">Kas 2024 tarihinde verildi</div>
 
-            </div>
-            <div>
-              <a href="https://drive.google.com/file/d/1K2BwBiX2ogWQjBQaeTFtwXc-TGMkMt7Q/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
-              </a>
+            <div class="cert-link-box">
+              <span class="cert-link-label" data-i18n="verify-label">Bağlantı:</span>
+              <a href="https://drive.google.com/file/d/1K2BwBiX2ogWQjBQaeTFtwXc-TGMkMt7Q/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-url-link">https://drive.google.com/file/d/1K2BwBiX2ogWQjBQaeTFtwXc-TGMkMt7Q/view?usp=sharing</a>
             </div>
           </div>
           <div class="cert-card">
-            <div>
-              <div class="cert-title" data-tr="Sıra Dışı Öğretim Teknikleri" data-en="Extraordinary Teaching Techniques">Sıra Dışı Öğretim Teknikleri</div>
-              <div class="cert-issuer" data-tr="İGEDER İstanbul Gönüllü Eğitimciler Derneği" data-en="İGEDER Istanbul Volunteer Educators Association">İGEDER İstanbul Gönüllü Eğitimciler Derneği</div>
-              <div class="cert-meta" data-tr="Ara 2024 tarihinde verildi" data-en="Ara 2024 tarihinde verildi">Ara 2024 tarihinde verildi</div>
+            <div class="cert-title" data-tr="Sıra Dışı Öğretim Teknikleri" data-en="Extraordinary Teaching Techniques">Sıra Dışı Öğretim Teknikleri</div>
+            <div class="cert-issuer" data-tr="İGEDER İstanbul Gönüllü Eğitimciler Derneği" data-en="İGEDER Istanbul Volunteer Educators Association">İGEDER İstanbul Gönüllü Eğitimciler Derneği</div>
+            <div class="cert-meta" data-tr="Ara 2024 tarihinde verildi" data-en="Ara 2024 tarihinde verildi">Ara 2024 tarihinde verildi</div>
 
-            </div>
-            <div>
-              <a href="https://drive.google.com/file/d/1kCcZ8xamwXYO9AKN0h2GOMHjxQbfhjAz/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
-              </a>
+            <div class="cert-link-box">
+              <span class="cert-link-label" data-i18n="verify-label">Bağlantı:</span>
+              <a href="https://drive.google.com/file/d/1kCcZ8xamwXYO9AKN0h2GOMHjxQbfhjAz/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-url-link">https://drive.google.com/file/d/1kCcZ8xamwXYO9AKN0h2GOMHjxQbfhjAz/view?usp=sharing</a>
             </div>
           </div>
           <div class="cert-card">
-            <div>
-              <div class="cert-title" data-tr="Bütünsel Gelişim Eğitimi" data-en="Holistic Development Training">Bütünsel Gelişim Eğitimi</div>
-              <div class="cert-issuer" data-tr="İstanbul İşletme Enstitüsü" data-en="Istanbul Institute of Business">İstanbul İşletme Enstitüsü</div>
-              <div class="cert-meta" data-tr="Ara 2024 tarihinde verildi" data-en="Ara 2024 tarihinde verildi">Ara 2024 tarihinde verildi</div>
+            <div class="cert-title" data-tr="Bütünsel Gelişim Eğitimi" data-en="Holistic Development Training">Bütünsel Gelişim Eğitimi</div>
+            <div class="cert-issuer" data-tr="İstanbul İşletme Enstitüsü" data-en="Istanbul Institute of Business">İstanbul İşletme Enstitüsü</div>
+            <div class="cert-meta" data-tr="Ara 2024 tarihinde verildi" data-en="Ara 2024 tarihinde verildi">Ara 2024 tarihinde verildi</div>
               <div class="cert-id" data-tr="Yeterlilik Kimliği 146171079022" data-en="Yeterlilik Kimliği 146171079022">Yeterlilik Kimliği 146171079022</div>
-            </div>
-            <div>
-              <a href="https://www.iienstitu.com/sertifika-sorgulama/sertifika/146171079022" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
-              </a>
+            <div class="cert-link-box">
+              <span class="cert-link-label" data-i18n="verify-label">Bağlantı:</span>
+              <a href="https://www.iienstitu.com/sertifika-sorgulama/sertifika/146171079022" target="_blank" rel="noopener noreferrer" class="cert-url-link">https://www.iienstitu.com/sertifika-sorgulama/sertifika/146171079022</a>
             </div>
           </div>
           <div class="cert-card">
-            <div>
-              <div class="cert-title" data-tr="YETEV Eğitim Teknolojileri Zirvesi '24" data-en="YETEV Educational Technologies Summit '24">YETEV Eğitim Teknolojileri Zirvesi '24</div>
-              <div class="cert-issuer" data-tr="YETEV" data-en="YETEV">YETEV</div>
-              <div class="cert-meta" data-tr="Ara 2024 tarihinde verildi" data-en="Ara 2024 tarihinde verildi">Ara 2024 tarihinde verildi</div>
+            <div class="cert-title" data-tr="YETEV Eğitim Teknolojileri Zirvesi '24" data-en="YETEV Educational Technologies Summit '24">YETEV Eğitim Teknolojileri Zirvesi '24</div>
+            <div class="cert-issuer" data-tr="YETEV" data-en="YETEV">YETEV</div>
+            <div class="cert-meta" data-tr="Ara 2024 tarihinde verildi" data-en="Ara 2024 tarihinde verildi">Ara 2024 tarihinde verildi</div>
 
-            </div>
-            <div>
-              <a href="https://drive.google.com/file/d/18oezHnFdnACDfRz2bOlZA2ywFsr6SiWi/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
-              </a>
+            <div class="cert-link-box">
+              <span class="cert-link-label" data-i18n="verify-label">Bağlantı:</span>
+              <a href="https://drive.google.com/file/d/18oezHnFdnACDfRz2bOlZA2ywFsr6SiWi/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-url-link">https://drive.google.com/file/d/18oezHnFdnACDfRz2bOlZA2ywFsr6SiWi/view?usp=sharing</a>
             </div>
           </div>
           <div class="cert-card">
-            <div>
-              <div class="cert-title" data-tr="B1 İngilizce" data-en="B1 English Certificate">B1 İngilizce</div>
-              <div class="cert-issuer" data-tr="Busuu" data-en="Busuu">Busuu</div>
-              <div class="cert-meta" data-tr="Oca 2024 tarihinde verildi" data-en="Oca 2024 tarihinde verildi">Oca 2024 tarihinde verildi</div>
+            <div class="cert-title" data-tr="B1 İngilizce" data-en="B1 English Certificate">B1 İngilizce</div>
+            <div class="cert-issuer" data-tr="Busuu" data-en="Busuu">Busuu</div>
+            <div class="cert-meta" data-tr="Oca 2024 tarihinde verildi" data-en="Oca 2024 tarihinde verildi">Oca 2024 tarihinde verildi</div>
 
-            </div>
-            <div>
-              <a href="https://drive.google.com/file/d/1cLLRHuk_JXTZTxw7eVdv3d9zy1hOiJfC/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
-              </a>
+            <div class="cert-link-box">
+              <span class="cert-link-label" data-i18n="verify-label">Bağlantı:</span>
+              <a href="https://drive.google.com/file/d/1cLLRHuk_JXTZTxw7eVdv3d9zy1hOiJfC/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-url-link">https://drive.google.com/file/d/1cLLRHuk_JXTZTxw7eVdv3d9zy1hOiJfC/view?usp=sharing</a>
             </div>
           </div>
           <div class="cert-card">
-            <div>
-              <div class="cert-title" data-tr="Veri Bilimine Giriş" data-en="Introduction to Data Science">Veri Bilimine Giriş</div>
-              <div class="cert-issuer" data-tr="BTK Akademi" data-en="BTK Academy">BTK Akademi</div>
-              <div class="cert-meta" data-tr="Ara 2024 tarihinde verildi" data-en="Ara 2024 tarihinde verildi">Ara 2024 tarihinde verildi</div>
+            <div class="cert-title" data-tr="Veri Bilimine Giriş" data-en="Introduction to Data Science">Veri Bilimine Giriş</div>
+            <div class="cert-issuer" data-tr="BTK Akademi" data-en="BTK Academy">BTK Akademi</div>
+            <div class="cert-meta" data-tr="Ara 2024 tarihinde verildi" data-en="Ara 2024 tarihinde verildi">Ara 2024 tarihinde verildi</div>
               <div class="cert-id" data-tr="Yeterlilik Kimliği D2xh1y79wN" data-en="Yeterlilik Kimliği D2xh1y79wN">Yeterlilik Kimliği D2xh1y79wN</div>
-            </div>
-            <div>
-              <a href="https://www.btkakademi.gov.tr/portal/certificate/validate?certificateId=D2xh1y79wN" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
-              </a>
+            <div class="cert-link-box">
+              <span class="cert-link-label" data-i18n="verify-label">Bağlantı:</span>
+              <a href="https://www.btkakademi.gov.tr/portal/certificate/validate?certificateId=D2xh1y79wN" target="_blank" rel="noopener noreferrer" class="cert-url-link">https://www.btkakademi.gov.tr/portal/certificate/validate?certificateId=D2xh1y79wN</a>
             </div>
           </div>
           <div class="cert-card">
-            <div>
-              <div class="cert-title" data-tr="Etkili İletişim Stratejileri" data-en="Effective Communication Strategies">Etkili İletişim Stratejileri</div>
-              <div class="cert-issuer" data-tr="BTK Akademi" data-en="BTK Academy">BTK Akademi</div>
-              <div class="cert-meta" data-tr="Ara 2024 tarihinde verildi" data-en="Ara 2024 tarihinde verildi">Ara 2024 tarihinde verildi</div>
+            <div class="cert-title" data-tr="Etkili İletişim Stratejileri" data-en="Effective Communication Strategies">Etkili İletişim Stratejileri</div>
+            <div class="cert-issuer" data-tr="BTK Akademi" data-en="BTK Academy">BTK Akademi</div>
+            <div class="cert-meta" data-tr="Ara 2024 tarihinde verildi" data-en="Ara 2024 tarihinde verildi">Ara 2024 tarihinde verildi</div>
               <div class="cert-id" data-tr="Yeterlilik Kimliği rKjhGozL8P" data-en="Yeterlilik Kimliği rKjhGozL8P">Yeterlilik Kimliği rKjhGozL8P</div>
-            </div>
-            <div>
-              <a href="https://www.btkakademi.gov.tr/portal/certificate/validate?certificateId=rKjhGozL8P" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
-              </a>
+            <div class="cert-link-box">
+              <span class="cert-link-label" data-i18n="verify-label">Bağlantı:</span>
+              <a href="https://www.btkakademi.gov.tr/portal/certificate/validate?certificateId=rKjhGozL8P" target="_blank" rel="noopener noreferrer" class="cert-url-link">https://www.btkakademi.gov.tr/portal/certificate/validate?certificateId=rKjhGozL8P</a>
             </div>
           </div>
           <div class="cert-card">
-            <div>
-              <div class="cert-title" data-tr="Dijital Hikâyeler-Hikâye Anlatma Tekniklerinde Akademik Başarı Uygulamalarını Artırarak Erken Okul Terkini Azaltma, Erasmus+ Projesi, Modüller" data-en="Digital Stories - Reducing Early School Leaving by Increasing Academic Success Practices in Storytelling Techniques, Erasmus+ Project, Modules">Dijital Hikâyeler-Hikâye Anlatma Tekniklerinde Akademik Başarı Uygulamalarını Artırarak Erken Okul Terkini Azaltma, Erasmus+ Projesi, Modüller</div>
-              <div class="cert-issuer" data-tr="Türkiye Cumhuriyeti Millî Eğitim Bakanlığı" data-en="Republic of Türkiye Ministry of National Education">Türkiye Cumhuriyeti Millî Eğitim Bakanlığı</div>
-              <div class="cert-meta" data-tr="Ara 2024 tarihinde verildi" data-en="Ara 2024 tarihinde verildi">Ara 2024 tarihinde verildi</div>
+            <div class="cert-title" data-tr="Dijital Hikâyeler-Hikâye Anlatma Tekniklerinde Akademik Başarı Uygulamalarını Artırarak Erken Okul Terkini Azaltma, Erasmus+ Projesi, Modüller" data-en="Digital Stories - Reducing Early School Leaving by Increasing Academic Success Practices in Storytelling Techniques, Erasmus+ Project, Modules">Dijital Hikâyeler-Hikâye Anlatma Tekniklerinde Akademik Başarı Uygulamalarını Artırarak Erken Okul Terkini Azaltma, Erasmus+ Projesi, Modüller</div>
+            <div class="cert-issuer" data-tr="Türkiye Cumhuriyeti Millî Eğitim Bakanlığı" data-en="Republic of Türkiye Ministry of National Education">Türkiye Cumhuriyeti Millî Eğitim Bakanlığı</div>
+            <div class="cert-meta" data-tr="Ara 2024 tarihinde verildi" data-en="Ara 2024 tarihinde verildi">Ara 2024 tarihinde verildi</div>
 
-            </div>
-            <div>
-              <a href="https://drive.google.com/file/d/1tuUPvAAGMhCPUmdN1oREaMxUX_iGbcEb/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
-              </a>
+            <div class="cert-link-box">
+              <span class="cert-link-label" data-i18n="verify-label">Bağlantı:</span>
+              <a href="https://drive.google.com/file/d/1tuUPvAAGMhCPUmdN1oREaMxUX_iGbcEb/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="cert-url-link">https://drive.google.com/file/d/1tuUPvAAGMhCPUmdN1oREaMxUX_iGbcEb/view?usp=drive_link</a>
             </div>
           </div>
           <div class="cert-card">
-            <div>
-              <div class="cert-title" data-tr="Kariyeri Tehdit Eden Yaklaşımlar" data-en="Career-Threatening Approaches">Kariyeri Tehdit Eden Yaklaşımlar</div>
-              <div class="cert-issuer" data-tr="BTK Akademi" data-en="BTK Academy">BTK Akademi</div>
-              <div class="cert-meta" data-tr="Ara 2024 tarihinde verildi" data-en="Ara 2024 tarihinde verildi">Ara 2024 tarihinde verildi</div>
+            <div class="cert-title" data-tr="Kariyeri Tehdit Eden Yaklaşımlar" data-en="Career-Threatening Approaches">Kariyeri Tehdit Eden Yaklaşımlar</div>
+            <div class="cert-issuer" data-tr="BTK Akademi" data-en="BTK Academy">BTK Akademi</div>
+            <div class="cert-meta" data-tr="Ara 2024 tarihinde verildi" data-en="Ara 2024 tarihinde verildi">Ara 2024 tarihinde verildi</div>
               <div class="cert-id" data-tr="Yeterlilik Kimliği kK1hVyD4NL" data-en="Yeterlilik Kimliği kK1hVyD4NL">Yeterlilik Kimliği kK1hVyD4NL</div>
-            </div>
-            <div>
-              <a href="https://www.btkakademi.gov.tr/portal/certificate/validate?certificateId=kK1hVyD4NL" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
-              </a>
+            <div class="cert-link-box">
+              <span class="cert-link-label" data-i18n="verify-label">Bağlantı:</span>
+              <a href="https://www.btkakademi.gov.tr/portal/certificate/validate?certificateId=kK1hVyD4NL" target="_blank" rel="noopener noreferrer" class="cert-url-link">https://www.btkakademi.gov.tr/portal/certificate/validate?certificateId=kK1hVyD4NL</a>
             </div>
           </div>
           <div class="cert-card">
-            <div>
-              <div class="cert-title" data-tr="Etkili Geribildirim Eğitimi (Socrative, Plickers, Menti)" data-en="Effective Feedback Training (Socrative, Plickers, Menti)">Etkili Geribildirim Eğitimi (Socrative, Plickers, Menti)</div>
-              <div class="cert-issuer" data-tr="TÜBİTAK 2209-A PROJESİ" data-en="TÜBİTAK 2209-A PROJECT">TÜBİTAK 2209-A PROJESİ</div>
-              <div class="cert-meta" data-tr="Ara 2023 tarihinde verildi" data-en="Ara 2023 tarihinde verildi">Ara 2023 tarihinde verildi</div>
+            <div class="cert-title" data-tr="Etkili Geribildirim Eğitimi (Socrative, Plickers, Menti)" data-en="Effective Feedback Training (Socrative, Plickers, Menti)">Etkili Geribildirim Eğitimi (Socrative, Plickers, Menti)</div>
+            <div class="cert-issuer" data-tr="TÜBİTAK 2209-A PROJESİ" data-en="TÜBİTAK 2209-A PROJECT">TÜBİTAK 2209-A PROJESİ</div>
+            <div class="cert-meta" data-tr="Ara 2023 tarihinde verildi" data-en="Ara 2023 tarihinde verildi">Ara 2023 tarihinde verildi</div>
 
-            </div>
-            <div>
-              <a href="https://drive.google.com/file/d/1G3t8TnYBeocGg2uieCmqL62tEuKbVRGp/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
-              </a>
+            <div class="cert-link-box">
+              <span class="cert-link-label" data-i18n="verify-label">Bağlantı:</span>
+              <a href="https://drive.google.com/file/d/1G3t8TnYBeocGg2uieCmqL62tEuKbVRGp/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-url-link">https://drive.google.com/file/d/1G3t8TnYBeocGg2uieCmqL62tEuKbVRGp/view?usp=sharing</a>
             </div>
           </div>
           <div class="cert-card">
-            <div>
-              <div class="cert-title" data-tr="Dijital Hikâyeler-Hikâye Anlatma Tekniklerinde Akademik Başarı Uygulamalarını Artırarak Erken Okul Terkini Azaltma, Erasmus+ Projesi Kapanış Sunumu" data-en="Digital Stories - Reducing Early School Leaving by Increasing Academic Success Practices in Storytelling Techniques, Erasmus+ Project Closing Presentation">Dijital Hikâyeler-Hikâye Anlatma Tekniklerinde Akademik Başarı Uygulamalarını Artırarak Erken Okul Terkini Azaltma, Erasmus+ Projesi Kapanış Sunumu</div>
-              <div class="cert-issuer" data-tr="Yıldız Teknik Üniversitesi" data-en="Yıldız Technical University">Yıldız Teknik Üniversitesi</div>
-              <div class="cert-meta" data-tr="Ara 2024 tarihinde verildi" data-en="Ara 2024 tarihinde verildi">Ara 2024 tarihinde verildi</div>
+            <div class="cert-title" data-tr="Dijital Hikâyeler-Hikâye Anlatma Tekniklerinde Akademik Başarı Uygulamalarını Artırarak Erken Okul Terkini Azaltma, Erasmus+ Projesi Kapanış Sunumu" data-en="Digital Stories - Reducing Early School Leaving by Increasing Academic Success Practices in Storytelling Techniques, Erasmus+ Project Closing Presentation">Dijital Hikâyeler-Hikâye Anlatma Tekniklerinde Akademik Başarı Uygulamalarını Artırarak Erken Okul Terkini Azaltma, Erasmus+ Projesi Kapanış Sunumu</div>
+            <div class="cert-issuer" data-tr="Yıldız Teknik Üniversitesi" data-en="Yıldız Technical University">Yıldız Teknik Üniversitesi</div>
+            <div class="cert-meta" data-tr="Ara 2024 tarihinde verildi" data-en="Ara 2024 tarihinde verildi">Ara 2024 tarihinde verildi</div>
 
-            </div>
-            <div>
-              <a href="https://drive.google.com/file/d/1MCUxFa_slQXi4ZOp2goCbXr9_V3Vot8i/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
-              </a>
+            <div class="cert-link-box">
+              <span class="cert-link-label" data-i18n="verify-label">Bağlantı:</span>
+              <a href="https://drive.google.com/file/d/1MCUxFa_slQXi4ZOp2goCbXr9_V3Vot8i/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-url-link">https://drive.google.com/file/d/1MCUxFa_slQXi4ZOp2goCbXr9_V3Vot8i/view?usp=sharing</a>
             </div>
           </div>
           <div class="cert-card">
-            <div>
-              <div class="cert-title" data-tr="4. İstanbul '24 Eğitim Zirvesi" data-en="4th Istanbul '24 Education Summit">4. İstanbul '24 Eğitim Zirvesi</div>
-              <div class="cert-issuer" data-tr="TÜRKİYE MAARİF VAKFI" data-en="Turkish Maarif Foundation">TÜRKİYE MAARİF VAKFI</div>
-              <div class="cert-meta" data-tr="Ara 2024 tarihinde verildi" data-en="Ara 2024 tarihinde verildi">Ara 2024 tarihinde verildi</div>
+            <div class="cert-title" data-tr="4. İstanbul '24 Eğitim Zirvesi" data-en="4th Istanbul '24 Education Summit">4. İstanbul '24 Eğitim Zirvesi</div>
+            <div class="cert-issuer" data-tr="TÜRKİYE MAARİF VAKFI" data-en="Turkish Maarif Foundation">TÜRKİYE MAARİF VAKFI</div>
+            <div class="cert-meta" data-tr="Ara 2024 tarihinde verildi" data-en="Ara 2024 tarihinde verildi">Ara 2024 tarihinde verildi</div>
 
-            </div>
-            <div>
-              <a href="https://drive.google.com/file/d/1YszkviYgPUj_g7pF-isbkFxoDb9d9mbJ/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
-              </a>
+            <div class="cert-link-box">
+              <span class="cert-link-label" data-i18n="verify-label">Bağlantı:</span>
+              <a href="https://drive.google.com/file/d/1YszkviYgPUj_g7pF-isbkFxoDb9d9mbJ/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-url-link">https://drive.google.com/file/d/1YszkviYgPUj_g7pF-isbkFxoDb9d9mbJ/view?usp=sharing</a>
             </div>
           </div>
           <div class="cert-card">
-            <div>
-              <div class="cert-title" data-tr="Çocuk ve Felsefe Bilgilendirme Semineri" data-en="Children and Philosophy Information Seminar">Çocuk ve Felsefe Bilgilendirme Semineri</div>
-              <div class="cert-issuer" data-tr="GedikNext" data-en="GedikNext">GedikNext</div>
-              <div class="cert-meta" data-tr="Ara 2024 tarihinde verildi" data-en="Ara 2024 tarihinde verildi">Ara 2024 tarihinde verildi</div>
+            <div class="cert-title" data-tr="Çocuk ve Felsefe Bilgilendirme Semineri" data-en="Children and Philosophy Information Seminar">Çocuk ve Felsefe Bilgilendirme Semineri</div>
+            <div class="cert-issuer" data-tr="GedikNext" data-en="GedikNext">GedikNext</div>
+            <div class="cert-meta" data-tr="Ara 2024 tarihinde verildi" data-en="Ara 2024 tarihinde verildi">Ara 2024 tarihinde verildi</div>
               <div class="cert-id" data-tr="Yeterlilik Kimliği UN_041057***********23722" data-en="Yeterlilik Kimliği UN_041057***********23722">Yeterlilik Kimliği UN_041057***********23722</div>
-            </div>
-            <div>
-              <a href="https://www.turkiye.gov.tr/istanbul-gedik-universitesi-sertifika-sorgulama?barkodlu=belge" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
-              </a>
+            <div class="cert-link-box">
+              <span class="cert-link-label" data-i18n="verify-label">Bağlantı:</span>
+              <a href="https://www.turkiye.gov.tr/istanbul-gedik-universitesi-sertifika-sorgulama?barkodlu=belge" target="_blank" rel="noopener noreferrer" class="cert-url-link">https://www.turkiye.gov.tr/istanbul-gedik-universitesi-sertifika-sorgulama?barkodlu=belge</a>
             </div>
           </div>
           <div class="cert-card">
-            <div>
-              <div class="cert-title" data-tr="Arduino ile Robotiğe Giriş" data-en="Introduction to Robotics with Arduino">Arduino ile Robotiğe Giriş</div>
-              <div class="cert-issuer" data-tr="IEEE - YTU Student Branch" data-en="IEEE - YTU Student Branch">IEEE - YTU Student Branch</div>
-              <div class="cert-meta" data-tr="Kas 2024 tarihinde verildi" data-en="Kas 2024 tarihinde verildi">Kas 2024 tarihinde verildi</div>
+            <div class="cert-title" data-tr="Arduino ile Robotiğe Giriş" data-en="Introduction to Robotics with Arduino">Arduino ile Robotiğe Giriş</div>
+            <div class="cert-issuer" data-tr="IEEE - YTU Student Branch" data-en="IEEE - YTU Student Branch">IEEE - YTU Student Branch</div>
+            <div class="cert-meta" data-tr="Kas 2024 tarihinde verildi" data-en="Kas 2024 tarihinde verildi">Kas 2024 tarihinde verildi</div>
 
-            </div>
-            <div>
-              <a href="https://drive.google.com/file/d/1TdPvz6DneUbkJA9xqjPY0IVs-YbzOGy7/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
-              </a>
+            <div class="cert-link-box">
+              <span class="cert-link-label" data-i18n="verify-label">Bağlantı:</span>
+              <a href="https://drive.google.com/file/d/1TdPvz6DneUbkJA9xqjPY0IVs-YbzOGy7/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-url-link">https://drive.google.com/file/d/1TdPvz6DneUbkJA9xqjPY0IVs-YbzOGy7/view?usp=sharing</a>
             </div>
           </div>
           <div class="cert-card">
-            <div>
-              <div class="cert-title" data-tr="İş İngilizcesi" data-en="Business English">İş İngilizcesi</div>
-              <div class="cert-issuer" data-tr="AKBES" data-en="AKBES">AKBES</div>
-              <div class="cert-meta" data-tr="Oca 2024 tarihinde verildi" data-en="Oca 2024 tarihinde verildi">Oca 2024 tarihinde verildi</div>
+            <div class="cert-title" data-tr="İş İngilizcesi" data-en="Business English">İş İngilizcesi</div>
+            <div class="cert-issuer" data-tr="AKBES" data-en="AKBES">AKBES</div>
+            <div class="cert-meta" data-tr="Oca 2024 tarihinde verildi" data-en="Oca 2024 tarihinde verildi">Oca 2024 tarihinde verildi</div>
               <div class="cert-id" data-tr="Yeterlilik Kimliği UN_041228***********17" data-en="Yeterlilik Kimliği UN_041228***********17">Yeterlilik Kimliği UN_041228***********17</div>
-            </div>
-            <div>
-              <a href="https://akbes.com.tr/sertifikalarim" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
-              </a>
+            <div class="cert-link-box">
+              <span class="cert-link-label" data-i18n="verify-label">Bağlantı:</span>
+              <a href="https://akbes.com.tr/sertifikalarim" target="_blank" rel="noopener noreferrer" class="cert-url-link">https://akbes.com.tr/sertifikalarim</a>
             </div>
           </div>
           <div class="cert-card">
-            <div>
-              <div class="cert-title" data-tr="Sıkça Yapılan Yazım Yanlışları" data-en="Frequently Made Spelling Mistakes">Sıkça Yapılan Yazım Yanlışları</div>
-              <div class="cert-issuer" data-tr="TRT Akademi" data-en="TRT Academy">TRT Akademi</div>
-              <div class="cert-meta" data-tr="Şub 2024 tarihinde verildi" data-en="Şub 2024 tarihinde verildi">Şub 2024 tarihinde verildi</div>
+            <div class="cert-title" data-tr="Sıkça Yapılan Yazım Yanlışları" data-en="Frequently Made Spelling Mistakes">Sıkça Yapılan Yazım Yanlışları</div>
+            <div class="cert-issuer" data-tr="TRT Akademi" data-en="TRT Academy">TRT Akademi</div>
+            <div class="cert-meta" data-tr="Şub 2024 tarihinde verildi" data-en="Şub 2024 tarihinde verildi">Şub 2024 tarihinde verildi</div>
               <div class="cert-id" data-tr="Yeterlilik Kimliği UN_040278302614059763727" data-en="Yeterlilik Kimliği UN_040278302614059763727">Yeterlilik Kimliği UN_040278302614059763727</div>
-            </div>
-            <div>
-              <a href="https://www.turkiye.gov.tr/trt-genel-mudurlugu-sertifika-sorgulama" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
-              </a>
+            <div class="cert-link-box">
+              <span class="cert-link-label" data-i18n="verify-label">Bağlantı:</span>
+              <a href="https://www.turkiye.gov.tr/trt-genel-mudurlugu-sertifika-sorgulama" target="_blank" rel="noopener noreferrer" class="cert-url-link">https://www.turkiye.gov.tr/trt-genel-mudurlugu-sertifika-sorgulama</a>
             </div>
           </div>
           <div class="cert-card">
-            <div>
-              <div class="cert-title" data-tr="Farklı Bakışlarla Özel Eğitim Bilgilendirme Semineri" data-en="Special Education Information Seminar from Different Perspectives">Farklı Bakışlarla Özel Eğitim Bilgilendirme Semineri</div>
-              <div class="cert-issuer" data-tr="Karatay Üniversitesi Sürekli Eğitim Merkezi - KARSEM" data-en="Karatay University Continuing Education Center - KARSEM">Karatay Üniversitesi Sürekli Eğitim Merkezi - KARSEM</div>
-              <div class="cert-meta" data-tr="Kas 2024 tarihinde verildi" data-en="Kas 2024 tarihinde verildi">Kas 2024 tarihinde verildi</div>
+            <div class="cert-title" data-tr="Farklı Bakışlarla Özel Eğitim Bilgilendirme Semineri" data-en="Special Education Information Seminar from Different Perspectives">Farklı Bakışlarla Özel Eğitim Bilgilendirme Semineri</div>
+            <div class="cert-issuer" data-tr="Karatay Üniversitesi Sürekli Eğitim Merkezi - KARSEM" data-en="Karatay University Continuing Education Center - KARSEM">Karatay Üniversitesi Sürekli Eğitim Merkezi - KARSEM</div>
+            <div class="cert-meta" data-tr="Kas 2024 tarihinde verildi" data-en="Kas 2024 tarihinde verildi">Kas 2024 tarihinde verildi</div>
               <div class="cert-id" data-tr="Yeterlilik Kimliği UN_041063***********16745" data-en="Yeterlilik Kimliği UN_041063***********16745">Yeterlilik Kimliği UN_041063***********16745</div>
-            </div>
-            <div>
-              <a href="https://www.turkiye.gov.tr/kto-karatay-universitesi-sertifika-sorgulama" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
-              </a>
+            <div class="cert-link-box">
+              <span class="cert-link-label" data-i18n="verify-label">Bağlantı:</span>
+              <a href="https://www.turkiye.gov.tr/kto-karatay-universitesi-sertifika-sorgulama" target="_blank" rel="noopener noreferrer" class="cert-url-link">https://www.turkiye.gov.tr/kto-karatay-universitesi-sertifika-sorgulama</a>
             </div>
           </div>
           <div class="cert-card">
-            <div>
-              <div class="cert-title" data-tr="Zihin Haritaları Eğitimi" data-en="Mind Mapping Training">Zihin Haritaları Eğitimi</div>
-              <div class="cert-issuer" data-tr="İstanbul İşletme Enstitüsü" data-en="Istanbul Institute of Business">İstanbul İşletme Enstitüsü</div>
-              <div class="cert-meta" data-tr="Kas 2024 tarihinde verildi" data-en="Kas 2024 tarihinde verildi">Kas 2024 tarihinde verildi</div>
+            <div class="cert-title" data-tr="Zihin Haritaları Eğitimi" data-en="Mind Mapping Training">Zihin Haritaları Eğitimi</div>
+            <div class="cert-issuer" data-tr="İstanbul İşletme Enstitüsü" data-en="Istanbul Institute of Business">İstanbul İşletme Enstitüsü</div>
+            <div class="cert-meta" data-tr="Kas 2024 tarihinde verildi" data-en="Kas 2024 tarihinde verildi">Kas 2024 tarihinde verildi</div>
               <div class="cert-id" data-tr="Yeterlilik Kimliği 146171070392" data-en="Yeterlilik Kimliği 146171070392">Yeterlilik Kimliği 146171070392</div>
-            </div>
-            <div>
-              <a href="https://www.iienstitu.com/sertifika-sorgulama/sertifika/146171070392" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
-              </a>
+            <div class="cert-link-box">
+              <span class="cert-link-label" data-i18n="verify-label">Bağlantı:</span>
+              <a href="https://www.iienstitu.com/sertifika-sorgulama/sertifika/146171070392" target="_blank" rel="noopener noreferrer" class="cert-url-link">https://www.iienstitu.com/sertifika-sorgulama/sertifika/146171070392</a>
             </div>
           </div>
           <div class="cert-card">
-            <div>
-              <div class="cert-title" data-tr="Mangala, Mas Güreşi ve Geleneksel Okçuluk Eğitmen Eğitimi" data-en="Mangala, Mas-Wrestling, and Traditional Archery Instructor Training">Mangala, Mas Güreşi ve Geleneksel Okçuluk Eğitmen Eğitimi</div>
-              <div class="cert-issuer" data-tr="WORLD ETHNOSPORT UNİON" data-en="World Ethnosport Union">WORLD ETHNOSPORT UNİON</div>
-              <div class="cert-meta" data-tr="Nis 2022 tarihinde verildi" data-en="Nis 2022 tarihinde verildi">Nis 2022 tarihinde verildi</div>
+            <div class="cert-title" data-tr="Mangala, Mas Güreşi ve Geleneksel Okçuluk Eğitmen Eğitimi" data-en="Mangala, Mas-Wrestling, and Traditional Archery Instructor Training">Mangala, Mas Güreşi ve Geleneksel Okçuluk Eğitmen Eğitimi</div>
+            <div class="cert-issuer" data-tr="WORLD ETHNOSPORT UNİON" data-en="World Ethnosport Union">WORLD ETHNOSPORT UNİON</div>
+            <div class="cert-meta" data-tr="Nis 2022 tarihinde verildi" data-en="Nis 2022 tarihinde verildi">Nis 2022 tarihinde verildi</div>
 
-            </div>
-            <div>
-              <a href="https://drive.google.com/file/d/1eg0eJphrujsRyT-yRvWrhkNgHvyrP3NJ/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
-              </a>
+            <div class="cert-link-box">
+              <span class="cert-link-label" data-i18n="verify-label">Bağlantı:</span>
+              <a href="https://drive.google.com/file/d/1eg0eJphrujsRyT-yRvWrhkNgHvyrP3NJ/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-url-link">https://drive.google.com/file/d/1eg0eJphrujsRyT-yRvWrhkNgHvyrP3NJ/view?usp=sharing</a>
             </div>
           </div>
           <div class="cert-card">
-            <div>
-              <div class="cert-title" data-tr="İş Hayatında Oryantasyon" data-en="Workplace Orientation">İş Hayatında Oryantasyon</div>
-              <div class="cert-issuer" data-tr="Esenyurt Belediyesi" data-en="Esenyurt Municipality">Esenyurt Belediyesi</div>
-              <div class="cert-meta" data-tr="Mar 2021 tarihinde verildi" data-en="Mar 2021 tarihinde verildi">Mar 2021 tarihinde verildi</div>
+            <div class="cert-title" data-tr="İş Hayatında Oryantasyon" data-en="Workplace Orientation">İş Hayatında Oryantasyon</div>
+            <div class="cert-issuer" data-tr="Esenyurt Belediyesi" data-en="Esenyurt Municipality">Esenyurt Belediyesi</div>
+            <div class="cert-meta" data-tr="Mar 2021 tarihinde verildi" data-en="Mar 2021 tarihinde verildi">Mar 2021 tarihinde verildi</div>
 
-            </div>
-            <div>
-              <a href="https://drive.google.com/file/d/1aD5WVh9-IYouNOCEYU0ow_8wmX1Ubm9o/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
-              </a>
+            <div class="cert-link-box">
+              <span class="cert-link-label" data-i18n="verify-label">Bağlantı:</span>
+              <a href="https://drive.google.com/file/d/1aD5WVh9-IYouNOCEYU0ow_8wmX1Ubm9o/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-url-link">https://drive.google.com/file/d/1aD5WVh9-IYouNOCEYU0ow_8wmX1Ubm9o/view?usp=sharing</a>
             </div>
           </div>
           <div class="cert-card">
-            <div>
-              <div class="cert-title" data-tr="Liderlik" data-en="Leadership">Liderlik</div>
-              <div class="cert-issuer" data-tr="T.C. İçişleri Bakanlığı Afet ve Acil Durum Yönetimi Başkanlığı - AFAD" data-en="Republic of Türkiye Ministry of Interior Disaster and Emergency Management Presidency - AFAD">T.C. İçişleri Bakanlığı Afet ve Acil Durum Yönetimi Başkanlığı - AFAD</div>
-              <div class="cert-meta" data-tr="Şub 2023 tarihinde verildi" data-en="Şub 2023 tarihinde verildi">Şub 2023 tarihinde verildi</div>
+            <div class="cert-title" data-tr="Liderlik" data-en="Leadership">Liderlik</div>
+            <div class="cert-issuer" data-tr="T.C. İçişleri Bakanlığı Afet ve Acil Durum Yönetimi Başkanlığı - AFAD" data-en="Republic of Türkiye Ministry of Interior Disaster and Emergency Management Presidency - AFAD">T.C. İçişleri Bakanlığı Afet ve Acil Durum Yönetimi Başkanlığı - AFAD</div>
+            <div class="cert-meta" data-tr="Şub 2023 tarihinde verildi" data-en="Şub 2023 tarihinde verildi">Şub 2023 tarihinde verildi</div>
               <div class="cert-id" data-tr="Yeterlilik Kimliği 2209658249675" data-en="Yeterlilik Kimliği 2209658249675">Yeterlilik Kimliği 2209658249675</div>
-            </div>
-            <div>
-              <a href="https://gonullu.afad.gov.tr/Dokumanlar/SertifikaDogrulama" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
-              </a>
+            <div class="cert-link-box">
+              <span class="cert-link-label" data-i18n="verify-label">Bağlantı:</span>
+              <a href="https://gonullu.afad.gov.tr/Dokumanlar/SertifikaDogrulama" target="_blank" rel="noopener noreferrer" class="cert-url-link">https://gonullu.afad.gov.tr/Dokumanlar/SertifikaDogrulama</a>
             </div>
           </div>
           <div class="cert-card">
-            <div>
-              <div class="cert-title" data-tr="Kişisel Stres Yönetimi" data-en="Personal Stress Management">Kişisel Stres Yönetimi</div>
-              <div class="cert-issuer" data-tr="T.C. İçişleri Bakanlığı Afet ve Acil Durum Yönetimi Başkanlığı - AFAD" data-en="Republic of Türkiye Ministry of Interior Disaster and Emergency Management Presidency - AFAD">T.C. İçişleri Bakanlığı Afet ve Acil Durum Yönetimi Başkanlığı - AFAD</div>
-              <div class="cert-meta" data-tr="Şub 2023 tarihinde verildi" data-en="Şub 2023 tarihinde verildi">Şub 2023 tarihinde verildi</div>
+            <div class="cert-title" data-tr="Kişisel Stres Yönetimi" data-en="Personal Stress Management">Kişisel Stres Yönetimi</div>
+            <div class="cert-issuer" data-tr="T.C. İçişleri Bakanlığı Afet ve Acil Durum Yönetimi Başkanlığı - AFAD" data-en="Republic of Türkiye Ministry of Interior Disaster and Emergency Management Presidency - AFAD">T.C. İçişleri Bakanlığı Afet ve Acil Durum Yönetimi Başkanlığı - AFAD</div>
+            <div class="cert-meta" data-tr="Şub 2023 tarihinde verildi" data-en="Şub 2023 tarihinde verildi">Şub 2023 tarihinde verildi</div>
               <div class="cert-id" data-tr="Yeterlilik Kimliği d8788156249675" data-en="Yeterlilik Kimliği d8788156249675">Yeterlilik Kimliği d8788156249675</div>
-            </div>
-            <div>
-              <a href="https://gonullu.afad.gov.tr/Dokumanlar/SertifikaDogrulama" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
-              </a>
+            <div class="cert-link-box">
+              <span class="cert-link-label" data-i18n="verify-label">Bağlantı:</span>
+              <a href="https://gonullu.afad.gov.tr/Dokumanlar/SertifikaDogrulama" target="_blank" rel="noopener noreferrer" class="cert-url-link">https://gonullu.afad.gov.tr/Dokumanlar/SertifikaDogrulama</a>
             </div>
           </div>
           <div class="cert-card">
-            <div>
-              <div class="cert-title" data-tr="Arama Faaliyetlerinde Kullanılan Düğümler" data-en="Knots Used in Search and Rescue Operations">Arama Faaliyetlerinde Kullanılan Düğümler</div>
-              <div class="cert-issuer" data-tr="T.C. İçişleri Bakanlığı Afet ve Acil Durum Yönetimi Başkanlığı - AFAD" data-en="Republic of Türkiye Ministry of Interior Disaster and Emergency Management Presidency - AFAD">T.C. İçişleri Bakanlığı Afet ve Acil Durum Yönetimi Başkanlığı - AFAD</div>
-              <div class="cert-meta" data-tr="Şub 2023 tarihinde verildi" data-en="Şub 2023 tarihinde verildi">Şub 2023 tarihinde verildi</div>
+            <div class="cert-title" data-tr="Arama Faaliyetlerinde Kullanılan Düğümler" data-en="Knots Used in Search and Rescue Operations">Arama Faaliyetlerinde Kullanılan Düğümler</div>
+            <div class="cert-issuer" data-tr="T.C. İçişleri Bakanlığı Afet ve Acil Durum Yönetimi Başkanlığı - AFAD" data-en="Republic of Türkiye Ministry of Interior Disaster and Emergency Management Presidency - AFAD">T.C. İçişleri Bakanlığı Afet ve Acil Durum Yönetimi Başkanlığı - AFAD</div>
+            <div class="cert-meta" data-tr="Şub 2023 tarihinde verildi" data-en="Şub 2023 tarihinde verildi">Şub 2023 tarihinde verildi</div>
               <div class="cert-id" data-tr="Yeterlilik Kimliği 6134d142249675" data-en="Yeterlilik Kimliği 6134d142249675">Yeterlilik Kimliği 6134d142249675</div>
-            </div>
-            <div>
-              <a href="https://gonullu.afad.gov.tr/Dokumanlar/SertifikaDogrulama" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
-              </a>
+            <div class="cert-link-box">
+              <span class="cert-link-label" data-i18n="verify-label">Bağlantı:</span>
+              <a href="https://gonullu.afad.gov.tr/Dokumanlar/SertifikaDogrulama" target="_blank" rel="noopener noreferrer" class="cert-url-link">https://gonullu.afad.gov.tr/Dokumanlar/SertifikaDogrulama</a>
             </div>
           </div>
           <div class="cert-card">
-            <div>
-              <div class="cert-title" data-tr="Afet Risklerini Azaltma" data-en="Disaster Risk Reduction">Afet Risklerini Azaltma</div>
-              <div class="cert-issuer" data-tr="T.C. İçişleri Bakanlığı Afet ve Acil Durum Yönetimi Başkanlığı - AFAD" data-en="Republic of Türkiye Ministry of Interior Disaster and Emergency Management Presidency - AFAD">T.C. İçişleri Bakanlığı Afet ve Acil Durum Yönetimi Başkanlığı - AFAD</div>
-              <div class="cert-meta" data-tr="Şub 2023 tarihinde verildi" data-en="Şub 2023 tarihinde verildi">Şub 2023 tarihinde verildi</div>
+            <div class="cert-title" data-tr="Afet Risklerini Azaltma" data-en="Disaster Risk Reduction">Afet Risklerini Azaltma</div>
+            <div class="cert-issuer" data-tr="T.C. İçişleri Bakanlığı Afet ve Acil Durum Yönetimi Başkanlığı - AFAD" data-en="Republic of Türkiye Ministry of Interior Disaster and Emergency Management Presidency - AFAD">T.C. İçişleri Bakanlığı Afet ve Acil Durum Yönetimi Başkanlığı - AFAD</div>
+            <div class="cert-meta" data-tr="Şub 2023 tarihinde verildi" data-en="Şub 2023 tarihinde verildi">Şub 2023 tarihinde verildi</div>
               <div class="cert-id" data-tr="Yeterlilik Kimliği afda2224249675" data-en="Yeterlilik Kimliği afda2224249675">Yeterlilik Kimliği afda2224249675</div>
-            </div>
-            <div>
-              <a href="https://gonullu.afad.gov.tr/Dokumanlar/SertifikaDogrulama" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
-              </a>
+            <div class="cert-link-box">
+              <span class="cert-link-label" data-i18n="verify-label">Bağlantı:</span>
+              <a href="https://gonullu.afad.gov.tr/Dokumanlar/SertifikaDogrulama" target="_blank" rel="noopener noreferrer" class="cert-url-link">https://gonullu.afad.gov.tr/Dokumanlar/SertifikaDogrulama</a>
             </div>
           </div>
           <div class="cert-card">
-            <div>
-              <div class="cert-title" data-tr="Afet Risklerini Anlama" data-en="Understanding Disaster Risks">Afet Risklerini Anlama</div>
-              <div class="cert-issuer" data-tr="T.C. İçişleri Bakanlığı Afet ve Acil Durum Yönetimi Başkanlığı - AFAD" data-en="Republic of Türkiye Ministry of Interior Disaster and Emergency Management Presidency - AFAD">T.C. İçişleri Bakanlığı Afet ve Acil Durum Yönetimi Başkanlığı - AFAD</div>
-              <div class="cert-meta" data-tr="Şub 2023 tarihinde verildi" data-en="Şub 2023 tarihinde verildi">Şub 2023 tarihinde verildi</div>
+            <div class="cert-title" data-tr="Afet Risklerini Anlama" data-en="Understanding Disaster Risks">Afet Risklerini Anlama</div>
+            <div class="cert-issuer" data-tr="T.C. İçişleri Bakanlığı Afet ve Acil Durum Yönetimi Başkanlığı - AFAD" data-en="Republic of Türkiye Ministry of Interior Disaster and Emergency Management Presidency - AFAD">T.C. İçişleri Bakanlığı Afet ve Acil Durum Yönetimi Başkanlığı - AFAD</div>
+            <div class="cert-meta" data-tr="Şub 2023 tarihinde verildi" data-en="Şub 2023 tarihinde verildi">Şub 2023 tarihinde verildi</div>
               <div class="cert-id" data-tr="Yeterlilik Kimliği eb861221249675" data-en="Yeterlilik Kimliği eb861221249675">Yeterlilik Kimliği eb861221249675</div>
-            </div>
-            <div>
-              <a href="https://gonullu.afad.gov.tr/Dokumanlar/SertifikaDogrulama" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
-              </a>
+            <div class="cert-link-box">
+              <span class="cert-link-label" data-i18n="verify-label">Bağlantı:</span>
+              <a href="https://gonullu.afad.gov.tr/Dokumanlar/SertifikaDogrulama" target="_blank" rel="noopener noreferrer" class="cert-url-link">https://gonullu.afad.gov.tr/Dokumanlar/SertifikaDogrulama</a>
             </div>
           </div>
           <div class="cert-card">
-            <div>
-              <div class="cert-title" data-tr="Birey ve Aileler İçin Afet Bilinci Eğitimi" data-en="Disaster Awareness Training for Individuals and Families">Birey ve Aileler İçin Afet Bilinci Eğitimi</div>
-              <div class="cert-issuer" data-tr="T.C. İçişleri Bakanlığı Afet ve Acil Durum Yönetimi Başkanlığı - AFAD" data-en="Republic of Türkiye Ministry of Interior Disaster and Emergency Management Presidency - AFAD">T.C. İçişleri Bakanlığı Afet ve Acil Durum Yönetimi Başkanlığı - AFAD</div>
-              <div class="cert-meta" data-tr="Ara 2022 tarihinde verildi" data-en="Ara 2022 tarihinde verildi">Ara 2022 tarihinde verildi</div>
+            <div class="cert-title" data-tr="Birey ve Aileler İçin Afet Bilinci Eğitimi" data-en="Disaster Awareness Training for Individuals and Families">Birey ve Aileler İçin Afet Bilinci Eğitimi</div>
+            <div class="cert-issuer" data-tr="T.C. İçişleri Bakanlığı Afet ve Acil Durum Yönetimi Başkanlığı - AFAD" data-en="Republic of Türkiye Ministry of Interior Disaster and Emergency Management Presidency - AFAD">T.C. İçişleri Bakanlığı Afet ve Acil Durum Yönetimi Başkanlığı - AFAD</div>
+            <div class="cert-meta" data-tr="Ara 2022 tarihinde verildi" data-en="Ara 2022 tarihinde verildi">Ara 2022 tarihinde verildi</div>
               <div class="cert-id" data-tr="Yeterlilik Kimliği 8f9d517249675" data-en="Yeterlilik Kimliği 8f9d517249675">Yeterlilik Kimliği 8f9d517249675</div>
-            </div>
-            <div>
-              <a href="https://gonullu.afad.gov.tr/Dokumanlar/SertifikaDogrulama" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
-              </a>
+            <div class="cert-link-box">
+              <span class="cert-link-label" data-i18n="verify-label">Bağlantı:</span>
+              <a href="https://gonullu.afad.gov.tr/Dokumanlar/SertifikaDogrulama" target="_blank" rel="noopener noreferrer" class="cert-url-link">https://gonullu.afad.gov.tr/Dokumanlar/SertifikaDogrulama</a>
             </div>
           </div>
           <div class="cert-card">
-            <div>
-              <div class="cert-title" data-tr="Ekranların Ötesinde Geleceğin Liderlerine İlham Vermek Semineri" data-en="Inspiring Future Leaders Beyond Screens Seminar">Ekranların Ötesinde Geleceğin Liderlerine İlham Vermek Semineri</div>
-              <div class="cert-issuer" data-tr="COLSPARK" data-en="COLSPARK">COLSPARK</div>
-              <div class="cert-meta" data-tr="Eki 2024 tarihinde verildi" data-en="Eki 2024 tarihinde verildi">Eki 2024 tarihinde verildi</div>
+            <div class="cert-title" data-tr="Ekranların Ötesinde Geleceğin Liderlerine İlham Vermek Semineri" data-en="Inspiring Future Leaders Beyond Screens Seminar">Ekranların Ötesinde Geleceğin Liderlerine İlham Vermek Semineri</div>
+            <div class="cert-issuer" data-tr="COLSPARK" data-en="COLSPARK">COLSPARK</div>
+            <div class="cert-meta" data-tr="Eki 2024 tarihinde verildi" data-en="Eki 2024 tarihinde verildi">Eki 2024 tarihinde verildi</div>
 
-            </div>
-            <div>
-              <a href="https://drive.google.com/file/d/1e1wW9e3mR36xr9EpKoCqmxID7tGL60_9/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
-              </a>
+            <div class="cert-link-box">
+              <span class="cert-link-label" data-i18n="verify-label">Bağlantı:</span>
+              <a href="https://drive.google.com/file/d/1e1wW9e3mR36xr9EpKoCqmxID7tGL60_9/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-url-link">https://drive.google.com/file/d/1e1wW9e3mR36xr9EpKoCqmxID7tGL60_9/view?usp=sharing</a>
             </div>
           </div>
           <div class="cert-card">
-            <div>
-              <div class="cert-title" data-tr="Zor Öğrencilerle İletişim" data-en="Communicating with Challenging Students">Zor Öğrencilerle İletişim</div>
-              <div class="cert-issuer" data-tr="İGEDER İstanbul Gönüllü Eğitimciler Derneği" data-en="İGEDER Istanbul Volunteer Educators Association">İGEDER İstanbul Gönüllü Eğitimciler Derneği</div>
-              <div class="cert-meta" data-tr="Ara 2023 tarihinde verildi" data-en="Ara 2023 tarihinde verildi">Ara 2023 tarihinde verildi</div>
+            <div class="cert-title" data-tr="Zor Öğrencilerle İletişim" data-en="Communicating with Challenging Students">Zor Öğrencilerle İletişim</div>
+            <div class="cert-issuer" data-tr="İGEDER İstanbul Gönüllü Eğitimciler Derneği" data-en="İGEDER Istanbul Volunteer Educators Association">İGEDER İstanbul Gönüllü Eğitimciler Derneği</div>
+            <div class="cert-meta" data-tr="Ara 2023 tarihinde verildi" data-en="Ara 2023 tarihinde verildi">Ara 2023 tarihinde verildi</div>
 
-            </div>
-            <div>
-              <a href="https://drive.google.com/file/d/11iT4HRCQaO0ZTgZ5TTdeFAVzd8_mIHfP/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
-              </a>
+            <div class="cert-link-box">
+              <span class="cert-link-label" data-i18n="verify-label">Bağlantı:</span>
+              <a href="https://drive.google.com/file/d/11iT4HRCQaO0ZTgZ5TTdeFAVzd8_mIHfP/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-url-link">https://drive.google.com/file/d/11iT4HRCQaO0ZTgZ5TTdeFAVzd8_mIHfP/view?usp=sharing</a>
             </div>
           </div>
           <div class="cert-card">
-            <div>
-              <div class="cert-title" data-tr="Eğitimde Oyunun Gücü" data-en="The Power of Play in Education">Eğitimde Oyunun Gücü</div>
-              <div class="cert-issuer" data-tr="İGEDER İstanbul Gönüllü Eğitimciler Derneği" data-en="İGEDER Istanbul Volunteer Educators Association">İGEDER İstanbul Gönüllü Eğitimciler Derneği</div>
-              <div class="cert-meta" data-tr="Ara 2023 tarihinde verildi" data-en="Ara 2023 tarihinde verildi">Ara 2023 tarihinde verildi</div>
+            <div class="cert-title" data-tr="Eğitimde Oyunun Gücü" data-en="The Power of Play in Education">Eğitimde Oyunun Gücü</div>
+            <div class="cert-issuer" data-tr="İGEDER İstanbul Gönüllü Eğitimciler Derneği" data-en="İGEDER Istanbul Volunteer Educators Association">İGEDER İstanbul Gönüllü Eğitimciler Derneği</div>
+            <div class="cert-meta" data-tr="Ara 2023 tarihinde verildi" data-en="Ara 2023 tarihinde verildi">Ara 2023 tarihinde verildi</div>
 
-            </div>
-            <div>
-              <a href="https://drive.google.com/file/d/1qmKUIB1J8DtWW7y1NA5TgkBsZ0u_a54V/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
-              </a>
+            <div class="cert-link-box">
+              <span class="cert-link-label" data-i18n="verify-label">Bağlantı:</span>
+              <a href="https://drive.google.com/file/d/1qmKUIB1J8DtWW7y1NA5TgkBsZ0u_a54V/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-url-link">https://drive.google.com/file/d/1qmKUIB1J8DtWW7y1NA5TgkBsZ0u_a54V/view?usp=sharing</a>
             </div>
           </div>
           <div class="cert-card">
-            <div>
-              <div class="cert-title" data-tr="Dijital Yaşam Becerileri" data-en="Digital Life Skills">Dijital Yaşam Becerileri</div>
-              <div class="cert-issuer" data-tr="İGEDER İstanbul Gönüllü Eğitimciler Derneği" data-en="İGEDER Istanbul Volunteer Educators Association">İGEDER İstanbul Gönüllü Eğitimciler Derneği</div>
-              <div class="cert-meta" data-tr="Mar 2023 tarihinde verildi" data-en="Mar 2023 tarihinde verildi">Mar 2023 tarihinde verildi</div>
+            <div class="cert-title" data-tr="Dijital Yaşam Becerileri" data-en="Digital Life Skills">Dijital Yaşam Becerileri</div>
+            <div class="cert-issuer" data-tr="İGEDER İstanbul Gönüllü Eğitimciler Derneği" data-en="İGEDER Istanbul Volunteer Educators Association">İGEDER İstanbul Gönüllü Eğitimciler Derneği</div>
+            <div class="cert-meta" data-tr="Mar 2023 tarihinde verildi" data-en="Mar 2023 tarihinde verildi">Mar 2023 tarihinde verildi</div>
 
-            </div>
-            <div>
-              <a href="https://drive.google.com/file/d/1XoHObihTikQg0vxLo2NcTHdev0T4P7PS/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
-              </a>
+            <div class="cert-link-box">
+              <span class="cert-link-label" data-i18n="verify-label">Bağlantı:</span>
+              <a href="https://drive.google.com/file/d/1XoHObihTikQg0vxLo2NcTHdev0T4P7PS/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-url-link">https://drive.google.com/file/d/1XoHObihTikQg0vxLo2NcTHdev0T4P7PS/view?usp=sharing</a>
             </div>
           </div>
           <div class="cert-card">
-            <div>
-              <div class="cert-title" data-tr="Atılganlık" data-en="Assertiveness">Atılganlık</div>
-              <div class="cert-issuer" data-tr="İGEDER İstanbul Gönüllü Eğitimciler Derneği" data-en="İGEDER Istanbul Volunteer Educators Association">İGEDER İstanbul Gönüllü Eğitimciler Derneği</div>
-              <div class="cert-meta" data-tr="Ara 2023 tarihinde verildi" data-en="Ara 2023 tarihinde verildi">Ara 2023 tarihinde verildi</div>
+            <div class="cert-title" data-tr="Atılganlık" data-en="Assertiveness">Atılganlık</div>
+            <div class="cert-issuer" data-tr="İGEDER İstanbul Gönüllü Eğitimciler Derneği" data-en="İGEDER Istanbul Volunteer Educators Association">İGEDER İstanbul Gönüllü Eğitimciler Derneği</div>
+            <div class="cert-meta" data-tr="Ara 2023 tarihinde verildi" data-en="Ara 2023 tarihinde verildi">Ara 2023 tarihinde verildi</div>
 
-            </div>
-            <div>
-              <a href="https://drive.google.com/file/d/1nWqkjx7LvdpzxV0ogaFp9gl-G5pkiWDr/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
-              </a>
+            <div class="cert-link-box">
+              <span class="cert-link-label" data-i18n="verify-label">Bağlantı:</span>
+              <a href="https://drive.google.com/file/d/1nWqkjx7LvdpzxV0ogaFp9gl-G5pkiWDr/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-url-link">https://drive.google.com/file/d/1nWqkjx7LvdpzxV0ogaFp9gl-G5pkiWDr/view?usp=sharing</a>
             </div>
           </div>
           <div class="cert-card">
-            <div>
-              <div class="cert-title" data-tr="Türkçenin Doğru Kullanımı" data-en="Proper Use of the Turkish Language">Türkçenin Doğru Kullanımı</div>
-              <div class="cert-issuer" data-tr="TRT Akademi" data-en="TRT Academy">TRT Akademi</div>
-              <div class="cert-meta" data-tr="Kas 2024 tarihinde verildi" data-en="Kas 2024 tarihinde verildi">Kas 2024 tarihinde verildi</div>
+            <div class="cert-title" data-tr="Türkçenin Doğru Kullanımı" data-en="Proper Use of the Turkish Language">Türkçenin Doğru Kullanımı</div>
+            <div class="cert-issuer" data-tr="TRT Akademi" data-en="TRT Academy">TRT Akademi</div>
+            <div class="cert-meta" data-tr="Kas 2024 tarihinde verildi" data-en="Kas 2024 tarihinde verildi">Kas 2024 tarihinde verildi</div>
               <div class="cert-id" data-tr="Yeterlilik Kimliği UN_04027848704590696298" data-en="Yeterlilik Kimliği UN_04027848704590696298">Yeterlilik Kimliği UN_04027848704590696298</div>
-            </div>
-            <div>
-              <a href="https://www.turkiye.gov.tr/belge-dogrulama" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
-              </a>
+            <div class="cert-link-box">
+              <span class="cert-link-label" data-i18n="verify-label">Bağlantı:</span>
+              <a href="https://www.turkiye.gov.tr/belge-dogrulama" target="_blank" rel="noopener noreferrer" class="cert-url-link">https://www.turkiye.gov.tr/belge-dogrulama</a>
             </div>
           </div>
           <div class="cert-card">
-            <div>
-              <div class="cert-title" data-tr="Hızlı ve Etkili Okuma Teknikleri Bilgilendirme Semineri" data-en="Fast and Effective Reading Techniques Information Seminar">Hızlı ve Etkili Okuma Teknikleri Bilgilendirme Semineri</div>
-              <div class="cert-issuer" data-tr="Karatay Üniversitesi Sürekli Eğitim Merkezi - KARSEM" data-en="Karatay University Continuing Education Center - KARSEM">Karatay Üniversitesi Sürekli Eğitim Merkezi - KARSEM</div>
-              <div class="cert-meta" data-tr="Kas 2024 tarihinde verildi" data-en="Kas 2024 tarihinde verildi">Kas 2024 tarihinde verildi</div>
+            <div class="cert-title" data-tr="Hızlı ve Etkili Okuma Teknikleri Bilgilendirme Semineri" data-en="Fast and Effective Reading Techniques Information Seminar">Hızlı ve Etkili Okuma Teknikleri Bilgilendirme Semineri</div>
+            <div class="cert-issuer" data-tr="Karatay Üniversitesi Sürekli Eğitim Merkezi - KARSEM" data-en="Karatay University Continuing Education Center - KARSEM">Karatay Üniversitesi Sürekli Eğitim Merkezi - KARSEM</div>
+            <div class="cert-meta" data-tr="Kas 2024 tarihinde verildi" data-en="Kas 2024 tarihinde verildi">Kas 2024 tarihinde verildi</div>
               <div class="cert-id" data-tr="Yeterlilik Kimliği UN_041063***********16287" data-en="Yeterlilik Kimliği UN_041063***********16287">Yeterlilik Kimliği UN_041063***********16287</div>
-            </div>
-            <div>
-              <a href="https://www.turkiye.gov.tr/kto-karatay-universitesi-sertifika-sorgulama" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
-              </a>
+            <div class="cert-link-box">
+              <span class="cert-link-label" data-i18n="verify-label">Bağlantı:</span>
+              <a href="https://www.turkiye.gov.tr/kto-karatay-universitesi-sertifika-sorgulama" target="_blank" rel="noopener noreferrer" class="cert-url-link">https://www.turkiye.gov.tr/kto-karatay-universitesi-sertifika-sorgulama</a>
             </div>
           </div>
           <div class="cert-card">
-            <div>
-              <div class="cert-title" data-tr="Topluluk Önünde Konuşma ve Etkili Sunum Teknikleri" data-en="Public Speaking and Effective Presentation Techniques">Topluluk Önünde Konuşma ve Etkili Sunum Teknikleri</div>
-              <div class="cert-issuer" data-tr="BTK Akademi" data-en="BTK Academy">BTK Akademi</div>
-              <div class="cert-meta" data-tr="Kas 2024 tarihinde verildi" data-en="Kas 2024 tarihinde verildi">Kas 2024 tarihinde verildi</div>
+            <div class="cert-title" data-tr="Topluluk Önünde Konuşma ve Etkili Sunum Teknikleri" data-en="Public Speaking and Effective Presentation Techniques">Topluluk Önünde Konuşma ve Etkili Sunum Teknikleri</div>
+            <div class="cert-issuer" data-tr="BTK Akademi" data-en="BTK Academy">BTK Akademi</div>
+            <div class="cert-meta" data-tr="Kas 2024 tarihinde verildi" data-en="Kas 2024 tarihinde verildi">Kas 2024 tarihinde verildi</div>
               <div class="cert-id" data-tr="Yeterlilik Kimliği XV1hWZN2Ya" data-en="Yeterlilik Kimliği XV1hWZN2Ya">Yeterlilik Kimliği XV1hWZN2Ya</div>
-            </div>
-            <div>
-              <a href="https://www.btkakademi.gov.tr/portal/certificate/validate?certificateId=XV1hWZN2Ya" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
-              </a>
+            <div class="cert-link-box">
+              <span class="cert-link-label" data-i18n="verify-label">Bağlantı:</span>
+              <a href="https://www.btkakademi.gov.tr/portal/certificate/validate?certificateId=XV1hWZN2Ya" target="_blank" rel="noopener noreferrer" class="cert-url-link">https://www.btkakademi.gov.tr/portal/certificate/validate?certificateId=XV1hWZN2Ya</a>
             </div>
           </div>
           <div class="cert-card">
-            <div>
-              <div class="cert-title" data-tr="Problem Çözme Teknikleri" data-en="Problem Solving Techniques">Problem Çözme Teknikleri</div>
-              <div class="cert-issuer" data-tr="BTK Akademi" data-en="BTK Academy">BTK Akademi</div>
-              <div class="cert-meta" data-tr="Kas 2024 tarihinde verildi" data-en="Kas 2024 tarihinde verildi">Kas 2024 tarihinde verildi</div>
+            <div class="cert-title" data-tr="Problem Çözme Teknikleri" data-en="Problem Solving Techniques">Problem Çözme Teknikleri</div>
+            <div class="cert-issuer" data-tr="BTK Akademi" data-en="BTK Academy">BTK Akademi</div>
+            <div class="cert-meta" data-tr="Kas 2024 tarihinde verildi" data-en="Kas 2024 tarihinde verildi">Kas 2024 tarihinde verildi</div>
               <div class="cert-id" data-tr="Yeterlilik Kimliği 8jmhLXeXKq" data-en="Yeterlilik Kimliği 8jmhLXeXKq">Yeterlilik Kimliği 8jmhLXeXKq</div>
-            </div>
-            <div>
-              <a href="https://www.btkakademi.gov.tr/portal/certificate/validate?certificateId=8jmhLXeXKq" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
-              </a>
+            <div class="cert-link-box">
+              <span class="cert-link-label" data-i18n="verify-label">Bağlantı:</span>
+              <a href="https://www.btkakademi.gov.tr/portal/certificate/validate?certificateId=8jmhLXeXKq" target="_blank" rel="noopener noreferrer" class="cert-url-link">https://www.btkakademi.gov.tr/portal/certificate/validate?certificateId=8jmhLXeXKq</a>
             </div>
           </div>
           <div class="cert-card">
-            <div>
-              <div class="cert-title" data-tr="72 Saatlik Bilgisayarsız Robotik Kodlama" data-en="72-Hour Unplugged Robotics Coding">72 Saatlik Bilgisayarsız Robotik Kodlama</div>
-              <div class="cert-issuer" data-tr="Esenyurt Belediyesi" data-en="Esenyurt Municipality">Esenyurt Belediyesi</div>
-              <div class="cert-meta" data-tr="Tem 2021 tarihinde verildi" data-en="Tem 2021 tarihinde verildi">Tem 2021 tarihinde verildi</div>
+            <div class="cert-title" data-tr="72 Saatlik Bilgisayarsız Robotik Kodlama" data-en="72-Hour Unplugged Robotics Coding">72 Saatlik Bilgisayarsız Robotik Kodlama</div>
+            <div class="cert-issuer" data-tr="Esenyurt Belediyesi" data-en="Esenyurt Municipality">Esenyurt Belediyesi</div>
+            <div class="cert-meta" data-tr="Tem 2021 tarihinde verildi" data-en="Tem 2021 tarihinde verildi">Tem 2021 tarihinde verildi</div>
               <div class="cert-id" data-tr="Yeterlilik Kimliği MEB0997012720210068414606" data-en="Yeterlilik Kimliği MEB0997012720210068414606">Yeterlilik Kimliği MEB0997012720210068414606</div>
-            </div>
-            <div>
-              <a href="https://www.turkiye.gov.tr/belge-dogrulama?mobile" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
-              </a>
+            <div class="cert-link-box">
+              <span class="cert-link-label" data-i18n="verify-label">Bağlantı:</span>
+              <a href="https://www.turkiye.gov.tr/belge-dogrulama?mobile" target="_blank" rel="noopener noreferrer" class="cert-url-link">https://www.turkiye.gov.tr/belge-dogrulama?mobile</a>
             </div>
           </div>
           <div class="cert-card">
-            <div>
-              <div class="cert-title" data-tr="Motivasyon 3.0 Eğitimi" data-en="Motivation 3.0 Training">Motivasyon 3.0 Eğitimi</div>
-              <div class="cert-issuer" data-tr="İstanbul İşletme Enstitüsü" data-en="Istanbul Institute of Business">İstanbul İşletme Enstitüsü</div>
-              <div class="cert-meta" data-tr="Kas 2024 tarihinde verildi" data-en="Kas 2024 tarihinde verildi">Kas 2024 tarihinde verildi</div>
+            <div class="cert-title" data-tr="Motivasyon 3.0 Eğitimi" data-en="Motivation 3.0 Training">Motivasyon 3.0 Eğitimi</div>
+            <div class="cert-issuer" data-tr="İstanbul İşletme Enstitüsü" data-en="Istanbul Institute of Business">İstanbul İşletme Enstitüsü</div>
+            <div class="cert-meta" data-tr="Kas 2024 tarihinde verildi" data-en="Kas 2024 tarihinde verildi">Kas 2024 tarihinde verildi</div>
               <div class="cert-id" data-tr="Yeterlilik Kimliği Motivasyon 3.0 Eğitimi" data-en="Yeterlilik Kimliği Motivasyon 3.0 Eğitimi">Yeterlilik Kimliği Motivasyon 3.0 Eğitimi</div>
-            </div>
-            <div>
-              <a href="https://www.iienstitu.com/sertifika-sorgulama/sertifika/146171059212" target="_blank" rel="noopener noreferrer" class="cert-link">
-                📄 <span data-i18n="verify-cert">Belgeyi Doğrula</span> &#8599;
-              </a>
+            <div class="cert-link-box">
+              <span class="cert-link-label" data-i18n="verify-label">Bağlantı:</span>
+              <a href="https://www.iienstitu.com/sertifika-sorgulama/sertifika/146171059212" target="_blank" rel="noopener noreferrer" class="cert-url-link">https://www.iienstitu.com/sertifika-sorgulama/sertifika/146171059212</a>
             </div>
           </div>
         </div>
@@ -1287,10 +1134,10 @@
         "sec-experience": "DENEYİM (8)",
         "sec-education": "EĞİTİM (3)",
         "sec-projects": "PROJELER & YAYINLAR",
+        "view-pub-label": "Yayın Bağlantısı:",
         "sec-volunteer": "GÖNÜLLÜ ÇALIŞMA (8)",
         "sec-certs": "LİSANSLAR VE SERTİFİKALAR (53)",
-        "verify-cert": "Belgeyi Doğrula",
-        "view-pub": "Yayını Göster (FlipHTML5)",
+        "verify-label": "Bağlantı:",
         "footer-note": "Bu belge, Sertan Çubukcu'nun internet portfolyosu (https://utrucce.github.io/alefportfolyo/) üzerinden üretilmiştir."
       },
       en: {
@@ -1306,10 +1153,10 @@
         "sec-experience": "EXPERIENCE (8)",
         "sec-education": "EDUCATION (3)",
         "sec-projects": "PROJECTS & PUBLICATIONS",
+        "view-pub-label": "Publication Link:",
         "sec-volunteer": "VOLUNTEER WORK (8)",
         "sec-certs": "LICENSES & CERTIFICATIONS (53)",
-        "verify-cert": "Verify Credential",
-        "view-pub": "View Publication (FlipHTML5)",
+        "verify-label": "Link:",
         "footer-note": "This document was generated from the web portfolio of Sertan Çubukcu (https://utrucce.github.io/alefportfolyo/)."
       }
     };
@@ -1331,7 +1178,6 @@
         btn.textContent = (lang === 'en') ? '🌍 Türkçe' : '🌍 English';
       }
 
-      // Translate dictionary keys
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
         if (i18nDict[lang] && i18nDict[lang][key]) {
@@ -1339,7 +1185,6 @@
         }
       });
 
-      // Translate data-tr and data-en elements
       document.querySelectorAll('[data-tr]').forEach(el => {
         el.textContent = (lang === 'en') ? el.getAttribute('data-en') : el.getAttribute('data-tr');
       });
@@ -1353,7 +1198,6 @@
       setDocLanguage(currentLang === 'tr' ? 'en' : 'tr');
     }
 
-    // Initialize Language from URL param or localStorage
     const urlParams = new URLSearchParams(window.location.search);
     const paramLang = urlParams.get('lang');
     let initLang = 'tr';
@@ -1367,7 +1211,6 @@
     }
     setDocLanguage(initLang);
 
-    // Auto print if requested via URL
     if (urlParams.get('print') === '1' || urlParams.get('print') === 'true') {
       setTimeout(function() {
         window.print();
