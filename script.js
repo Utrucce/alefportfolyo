@@ -23,7 +23,27 @@ const ALEF_I18N_MAP = {
   "Uygulamalar": "Apps",
   "Görüntüler": "Screenshots",
   "Hâl Tercümesi": "Curriculum Vitae",
-  "Kitaplar & Mağaza": "Books & Store",
+  "Kitaplar": "Books",
+  "Alefhâne": "Alefhâne",
+  "Alefhâne (alefhane.com.tr)": "Alefhâne (alefhane.com.tr)",
+  "YENİ AMİRAL GEMİSİ • ALEFHANE.COM.TR": "NEW FLAGSHIP PORTAL • ALEFHANE.COM.TR",
+  "🌍 3B Açık Evren (Cihannüma)": "🌍 3D Open Universe (Cihannüma)",
+  "🤖 Pırtıl Yapay Us": "🤖 Pırtıl AI Guide",
+  "🎮 Nil'in Renkleri 2B/3B Oyun": "🎮 Colors of the Nile 2D/3D Game",
+  "— Sınav Çalışma, Deneme, Öğretim ile Oyun Yurdu": "— Exam Prep, Practice Tests, Tutoring & Game Sanctuary",
+  "Alefhâne — Sınav Çalışma, Deneme, Öğretim ile Oyun Yurdu": "Alefhâne — Exam Prep, Practice Tests, Tutoring & Game Sanctuary",
+  "Alefhâne'ye Giriş Yap (alefhane.com.tr) →": "Enter Alefhâne (alefhane.com.tr) →",
+  "Özellikleri & Ekranları İncele ↓": "Explore Features & Screens ↓",
+  "✓ Yayında • Açık Öğrenme ve Oyun Yurdu": "✓ Live • Open Learning & Game Sanctuary",
+  "🏛️ Cihannüma 3B Açık Evren": "🏛️ Cihannüma 3D Open Universe",
+  "🤖 Pırtıl Yapay Us Kılavuzu": "🤖 Pırtıl AI Study Guide",
+  "🎮 Nil'in Renkleri İşbirlikli Oyun": "🎮 Colors of the Nile Co-Op Game",
+  "Kurucu & Baş Geliştirici: Sertan Çubukcu • www.alefhane.com.tr": "Founder & Lead Developer: Sertan Çubukcu • www.alefhane.com.tr",
+  "🔍 Alefhâne Çalışma Masası & Sınav Sayacı": "🔍 Alefhâne Dashboard & Exam Countdown",
+  "🔍 Cihannüma — 3B Açık Şehir & Bilgi Meydanı": "🔍 Cihannüma — 3D Open City & Trivia Plaza",
+  "Alefhâne Yurdunu Ziyaret Et (alefhane.com.tr) →": "Visit Alefhâne Sanctuary (alefhane.com.tr) →",
+  "Google Play Kitapları & Dijital Eserler": "Google Play Books & Digital Works",
+  "Google Play Store • Alefhâne • KVKK • GDPR Uyumlu Güvenlik Belgesi": "Security Document Compliant with Google Play Store • Alefhâne • KVKK • GDPR",
   "İnternet Projeleri": "Web Projects",
   "Telegram": "Telegram",
   "İletişim": "Contact",
@@ -38,22 +58,19 @@ const ALEF_I18N_MAP = {
   "GDPR & KVKK": "GDPR & KVKK",
   "Uygulama Görüntüleri": "App Screenshots",
   "Yayınlar": "Publications",
-  "EğitimYayın & Kitaplar": "EğitimYayın & Books",
   "🐺 Türk Söylenceler Sözlüğü": "🐺 Dictionary of Turkic Myths",
   "Öğretmenlik ve Millî Eğitim Akademisi Hazırlık Portalı": "Teaching & National Education Academy Preparation Portal",
   "Öğretmenlik ve Akademi Yolunda": "On the Path to Teaching and the Academy",
   "F ile Zirveye Adım At": "F — Step to the Peak",
   "Millî Eğitim Bakanlığı Akademi Giriş Sınavı (M": "A complete educational ecosystem meticulously developed for Republic of Türkiye Ministry of National Education Academy Entrance Exam (M",
   "B - AGS) ve Türkçe ÖABT adayları için titizlikle geliştirilen kapsamlı soru havuzu, deneme sınavları, konu özetleri,": "B - AGS) and Turkish Teaching (ÖABT) candidates, featuring an extensive question bank, practice exams, topic summaries,",
-  "EğitimYayın Mağazası": "EğitimYayın Store",
   "Google Play Kitapları": "Google Play Books",
   "Türk Söylenceler Sözlüğü": "Dictionary of Turkic Myths",
   "dijital kültür portalı, canlı internet platformları, 8 adet etkileşimli Telegram eğitim botu ve geliştirilmekte olan yeni nesil Android uygulamalarıyla eksiksiz bir eğitim ekosistemi.": "digital culture portal, live web platforms, 8 interactive Telegram educational bots, and next-generation Android applications.",
-  "Google Play Store • EğitimYayın • KVKK • GDPR Uyumlu Resmî Güvenlik Belgesi": "Official Security Document Compliant with Google Play Store • EğitimYayın • KVKK • GDPR",
   "Gizlilik Politikası ve Güvenlik Protokolü": "Privacy Policy and Security Protocol",
-  "Bu Gizlilik Politikası ve Güvenlik Protokolü; geliştirici ve yazar Sertan Çubukcu tarafından geliştirilen ve yayınlanan": "This Privacy Policy and Security Protocol is the complete and official security statement for",
+  "Bu Gizlilik Politikası ve Güvenlik Protokolü; geliştirici ve yazar Sertan Çubukcu tarafından geliştirilen ve yayınlanan": "This Privacy Policy and Security Protocol is the complete security statement for",
   "BÜTÜN mobil uygulamalar": "ALL mobile applications",
-  "F EKYS, İslam Vakti: Omuz Omuza, Kıble Bulucu, Karargâh, Mergen, Pırtıl, Asayiş Berko ve gelecekte yayınlanacak bütün sürümler), EğitimYayın Mağazası, Google Play Kitapları, çevrim içi internet servisleri ve Telegram eğitim botları ekosistemi için eksiksiz ve resmi güvenlik beyanıdır.": "F EKYS, Islamic Time: Shoulder to Shoulder, Qibla Finder, Karargâh, Mergen, Pırtıl, Asayiş Berko, and all future releases) developed and published by developer and author Sertan Çubukcu, as well as the EğitimYayın Store, Google Play Books, online web services, and the Telegram educational bots ecosystem.",
+  "F EKYS, İslam Vakti: Omuz Omuza, Kıble Bulucu, Karargâh, Mergen, Pırtıl, Asayiş Berko ve gelecekte yayınlanacak bütün sürümler),": "F EKYS, Islamic Time: Shoulder to Shoulder, Qibla Finder, Karargâh, Mergen, Pırtıl, Asayiş Berko, and all future releases),",
   "Son Güncelleme:": "Last Updated:",
   "Ekim 2026 / October 2026": "October 2026",
   "• Sürüm:": "• Version:",
@@ -272,12 +289,8 @@ const ALEF_I18N_MAP = {
   "Metin tahlili, soru kitapçığı redaksiyonu, kitap mizanpajı, video montajı ve profesyonel editörlük hizmetleri için Bionluk profilimizi ziyaret edebilirsiniz.": "Visit our Bionluk profile for text analysis, question booklet proofreading, book layout design, video editing, and professional editorial services.",
   "Metin tahlili, soru kitapçığı redaksiyonu, kitap mizanpajı ve profesyonel editörlük hizmetleri için Bionluk profilimizi ziyaret edebilirsiniz.": "Visit our Bionluk profile for text analysis, question booklet proofreading, book layout design, and professional editorial services.",
   "Bionluk Profiline Git →": "Visit Bionluk Profile →",
-  "Yayın Mağazası & Google Play Kitapları": "Publishing Store & Google Play Books",
   "Sertan Çubukcu tarafından kaleme alınan lisanslı eğitim yayınları, soru bankaları ve dijital eserler:": "Licensed educational publications, question banks, and digital works authored by Sertan Çubukcu:",
   "Sertan Çubukcu tarafından kaleme alınan lisanslı eğitim yayınları ve dijital eserler:": "Licensed educational publications and digital works authored by Sertan Çubukcu:",
-  "Resmî Satış & Dağıtım Mağazası": "Official Sales & Distribution Store",
-  "Türkçe Öğretmenliği ÖABT ve Millî Eğitim Akademisi hazırlık soru bankaları ve özel deneme setleri güvenli satış portalı.": "Secure sales portal for Turkish Teaching (ÖABT) and National Education Academy preparation question banks and practice exam sets.",
-  "EğitimYayın Mağazasına Git →": "Go to EğitimYayın Store →",
   "Google Play'de İncele": "View on Google Play",
   "Pırtıl Terakki-2, Türkçe ÖABT": "Pırtıl Terakki-2, Turkish ÖABT",
   "Türkçe ÖABT Denemesi, Pırtıl-Terakki": "Turkish ÖABT Practice Exam, Pırtıl-Terakki",
@@ -388,13 +401,17 @@ function prepareI18nCatalog() {
   origDocTitle = document.title;
 
   // 1. Special mixed-HTML paragraphs where English word order differs
-  document.querySelectorAll('.hero-subtitle, #internet-projeleri .store-banner p.text-justify').forEach(el => {
+  document.querySelectorAll('.hero-subtitle, .alefhane-crown-desc, #internet-projeleri .store-banner p.text-justify').forEach(el => {
     const orig = el.innerHTML;
     let enHtml = null;
     if (orig.includes('Millî Eğitim Bakanlığı Akademi Giriş Sınavı')) {
-      enHtml = 'A complete educational ecosystem meticulously developed for Republic of Türkiye Ministry of National Education Academy Entrance Exam (M<span class="sigma">Σ</span>B - AGS) and Turkish Teaching (ÖABT) candidates — featuring a comprehensive question pool, practice exams, topic summaries, the <strong>EğitimYayın Store</strong>, <strong>Google Play Books</strong>, the <strong>Dictionary of Turkic Myths</strong> digital culture portal, live web platforms, 8 interactive Telegram educational bots, and next-generation Android applications.';
+      enHtml = 'A complete educational ecosystem meticulously developed for Republic of Türkiye Ministry of National Education Academy Entrance Exam (M<span class="sigma">Σ</span>B - AGS) and Turkish Teaching (ÖABT) candidates — featuring a comprehensive question pool, practice exams, topic summaries, the <strong>Alefhâne (alefhane.com.tr)</strong> learning and game sanctuary, <strong>Google Play Books</strong>, the <strong>Dictionary of Turkic Myths</strong> digital culture portal, live web platforms, 8 interactive Telegram educational bots, and next-generation Android applications.';
     } else if (orig.includes('BÜTÜN mobil uygulamalar')) {
-      enHtml = 'This Privacy Policy and Security Protocol is the complete and official security statement for <strong>ALL mobile applications</strong> developed and published by developer and author Sertan Çubukcu (AL<span class="sigma">Σ</span>F - M<span class="sigma">Σ</span>B - AGS, AL<span class="sigma">Σ</span>F Turkish ÖABT, AL<span class="sigma">Σ</span>F KPSS, AL<span class="sigma">Σ</span>F EKYS, Islamic Time: Shoulder to Shoulder, Qibla Finder, Karargâh, Mergen, Pırtıl, Asayiş Berko, and all future releases), the EğitimYayın Store, Google Play Books, online web services, and the Telegram educational bots ecosystem.';
+      enHtml = 'This Privacy Policy and Security Protocol is the complete security statement for <strong>ALL mobile applications</strong> developed and published by developer and author Sertan Çubukcu (AL<span class="sigma">Σ</span>F - M<span class="sigma">Σ</span>B - AGS, AL<span class="sigma">Σ</span>F Turkish ÖABT, AL<span class="sigma">Σ</span>F KPSS, AL<span class="sigma">Σ</span>F EKYS, Islamic Time: Shoulder to Shoulder, Qibla Finder, Karargâh, Mergen, Pırtıl, Asayiş Berko, and all future releases), <strong>Alefhâne (alefhane.com.tr)</strong>, Google Play Books, online web services, and the Telegram educational bots ecosystem.';
+    } else if (orig.includes('yaprak çevirmeli süreli denemeler') && orig.includes('tek çatıda buluşturan')) {
+      enHtml = 'A next-generation Turkish learning sanctuary uniting page-flipping timed practice exams for <strong>ÖABT, MEB-AGS, KPSS, EKYS, YKS, ALES, DGS &amp; TUS</strong> candidates, document-to-question and flashcard generation powered by the <strong>Pırtıl</strong> AI guide, real-time trivia competitions in the <strong>Cihannüma</strong> 3D open universe, 1-on-1 tutoring listings, and the <strong>Colors of the Nile</strong> co-op temple rescue game under one roof.';
+    } else if (orig.includes('Pazaralef')) {
+      enHtml = 'A comprehensive learning sanctuary built for teachers, teacher candidates, and students. Features page-flipping timed practice exams and downloadable achievement certificates for <strong>ÖABT, MEB-AGS, KPSS, EKYS, YKS, ALES, DGS, and TUS</strong>, the <strong>Pırtıl AI guide</strong> that generates automatic summaries, flashcards, and questions from uploaded study documents, the <strong>Cihannüma</strong> 3D open city plaza for real-time multiplayer trivia, 1-on-1 tutoring with <strong>Pazaralef</strong>, and the 2D/3D <strong>Colors of the Nile</strong> co-op temple rescue game.';
     } else if (orig.includes('Üç Boyutlu Sayfa Kıvrılma')) {
       enHtml = 'A comprehensive culture portal uniting the 907-page original Annotated Encyclopedic Mythology Dictionary with <strong>3D Page-Curl Flipbook</strong> reading and realistic page-flip audio, Turkish text-to-speech (TTS), 7 reading themes, instant search across 874 mythological concepts and an etymology index, plus an interactive 3,868-question four-option trivia quiz under one roof.';
     }

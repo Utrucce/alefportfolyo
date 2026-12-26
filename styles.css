@@ -1539,8 +1539,329 @@ body::before {
   padding-top: 18px;
 }
 
+/* ================= ALEFHÂNE EN TEPE EFEKTLİ DÖNERLİ IŞIKLI PORTAL VİTRİNİ ================= */
+@keyframes alefhaneSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes alefhaneSpinReverse {
+  0% { transform: rotate(360deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes alefhanePulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 28px rgba(7, 212, 220, 0.35), 0 0 65px rgba(168, 85, 247, 0.2), inset 0 0 25px rgba(7, 212, 220, 0.12);
+  }
+  50% {
+    box-shadow: 0 0 46px rgba(7, 212, 220, 0.65), 0 0 90px rgba(255, 215, 0, 0.3), inset 0 0 38px rgba(7, 212, 220, 0.24);
+  }
+}
+
+@keyframes alefhaneFloat3D {
+  0%, 100% { transform: translateY(0px) rotateY(-8deg) rotateX(4deg); }
+  50% { transform: translateY(-7px) rotateY(8deg) rotateX(-4deg); }
+}
+
+@keyframes alefhaneBeamSweep {
+  0% { transform: translateX(-140%) skewX(-22deg); }
+  50%, 100% { transform: translateX(240%) skewX(-22deg); }
+}
+
+/* Navbar Özel Dönerli Işıklı Alefhâne Rozeti */
+.nav-alefhane-pill {
+  position: relative;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px !important;
+  border-radius: 999px !important;
+  background: linear-gradient(135deg, rgba(3, 20, 24, 0.92), rgba(14, 63, 78, 0.92)) !important;
+  color: #7ff0f5 !important;
+  font-weight: 800 !important;
+  border: 1.5px solid #07d4dc !important;
+  box-shadow: 0 0 16px rgba(7, 212, 220, 0.55), inset 0 0 10px rgba(7, 212, 220, 0.25) !important;
+  overflow: hidden;
+}
+
+.nav-alefhane-pill:hover {
+  color: #ffffff !important;
+  border-color: #ffd700 !important;
+  box-shadow: 0 0 24px rgba(7, 212, 220, 0.9), 0 0 32px rgba(255, 215, 0, 0.45) !important;
+  transform: translateY(-1px) scale(1.03) !important;
+}
+
+.nav-alefhane-star {
+  display: inline-block;
+  animation: alefhaneSpin 5s linear infinite;
+  filter: drop-shadow(0 0 6px #07d4dc);
+}
+
+/* En Tepe Ana Vitrin Kartı (Dönerli Konik Neon Çerçeveli) */
+.alefhane-crown-wrap {
+  position: relative;
+  margin: 26px 0 10px;
+  padding: 3px;
+  border-radius: 26px;
+  overflow: hidden;
+  animation: alefhanePulseGlow 4s ease-in-out infinite;
+  z-index: 5;
+}
+
+.alefhane-crown-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -120%;
+  background: conic-gradient(
+    from 0deg,
+    #07d4dc 0deg,
+    #a855f7 90deg,
+    #ffd700 180deg,
+    #00f260 270deg,
+    #07d4dc 360deg
+  );
+  animation: alefhaneSpin 5.5s linear infinite;
+  z-index: 0;
+}
+
+.alefhane-crown-inner {
+  position: relative;
+  z-index: 1;
+  background: radial-gradient(circle at 15% 50%, rgba(7, 212, 220, 0.18) 0%, rgba(8, 22, 34, 0.96) 55%, rgba(7, 8, 16, 0.98) 100%);
+  border-radius: 23px;
+  padding: 28px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  overflow: hidden;
+}
+
+.alefhane-crown-inner::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(7, 212, 220, 0.12), rgba(255, 255, 255, 0.16), transparent);
+  animation: alefhaneBeamSweep 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* 3B Dönerli Işıklı Yörünge Küresi */
+.alefhane-orb-stage {
+  position: relative;
+  width: 146px;
+  height: 146px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 700px;
+}
+
+.alefhane-orbit-ring {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.alefhane-orbit-ring.ring-outer {
+  inset: -6px;
+  border: 2.5px dashed rgba(7, 212, 220, 0.75);
+  box-shadow: 0 0 22px rgba(7, 212, 220, 0.55), inset 0 0 14px rgba(7, 212, 220, 0.35);
+  animation: alefhaneSpin 9s linear infinite;
+}
+
+.alefhane-orbit-ring.ring-outer::after {
+  content: "✦";
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #ffd700;
+  font-size: 1.05rem;
+  text-shadow: 0 0 12px #ffd700, 0 0 20px #07d4dc;
+}
+
+.alefhane-orbit-ring.ring-middle {
+  inset: 5px;
+  border: 2px solid transparent;
+  border-top-color: #ffd700;
+  border-bottom-color: #a855f7;
+  filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.7));
+  animation: alefhaneSpinReverse 6s linear infinite;
+}
+
+.alefhane-orbit-ring.ring-inner {
+  inset: 15px;
+  border: 1.5px dotted rgba(0, 242, 96, 0.7);
+  animation: alefhaneSpin 12s linear infinite;
+}
+
+.alefhane-core-logo {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2.5px solid #07d4dc;
+  box-shadow: 0 0 28px rgba(7, 212, 220, 0.85), 0 0 50px rgba(168, 85, 247, 0.5);
+  animation: alefhaneFloat3D 4.2s ease-in-out infinite;
+  position: relative;
+  z-index: 2;
+}
+
+.alefhane-pirtil-badge {
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #08252f, #031418);
+  border: 2px solid #ffd700;
+  box-shadow: 0 0 14px rgba(255, 215, 0, 0.75);
+  padding: 3px;
+  object-fit: contain;
+  z-index: 3;
+  animation: alefhaneFloat3D 3.2s ease-in-out infinite reverse;
+}
+
+.alefhane-crown-body {
+  flex: 1;
+  min-width: 260px;
+}
+
+.alefhane-crown-tags {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.alefhane-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  background: rgba(7, 212, 220, 0.16);
+  color: #7ff0f5;
+  border: 1px solid rgba(7, 212, 220, 0.65);
+  box-shadow: 0 0 14px rgba(7, 212, 220, 0.35);
+}
+
+.alefhane-crown-title {
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  font-weight: 900;
+  margin: 0 0 8px;
+  line-height: 1.2;
+  color: #ffffff;
+  text-shadow: 0 0 22px rgba(7, 212, 220, 0.45);
+}
+
+.alefhane-crown-title .alefhane-highlight {
+  background: linear-gradient(90deg, #07d4dc 0%, #7ff0f5 35%, #ffd700 70%, #c084fc 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.alefhane-crown-desc {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.68;
+  margin: 0 0 16px;
+}
+
+.alefhane-crown-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn-alefhane-glow {
+  background: linear-gradient(135deg, #031418 0%, #0e3f4e 45%, #07d4dc 100%);
+  color: #ffffff !important;
+  font-weight: 900;
+  border: 1.5px solid #7ff0f5;
+  box-shadow: 0 0 24px rgba(7, 212, 220, 0.65), 0 0 42px rgba(7, 212, 220, 0.3), inset 0 0 16px rgba(255, 255, 255, 0.35);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+}
+
+.btn-alefhane-glow:hover {
+  transform: translateY(-2px) scale(1.03);
+  border-color: #ffd700;
+  box-shadow: 0 0 34px rgba(7, 212, 220, 0.95), 0 0 55px rgba(255, 215, 0, 0.5), inset 0 0 22px rgba(255, 255, 255, 0.65);
+  color: #ffffff !important;
+}
+
+/* Alefhâne Ekran Önizleme Kartları */
+.alefhane-previews {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.alefhane-preview-thumb {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1.5px solid rgba(7, 212, 220, 0.45);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  aspect-ratio: 16 / 10;
+  background: #031418;
+}
+
+.alefhane-preview-thumb:hover {
+  transform: translateY(-4px) scale(1.02);
+  border-color: #ffd700;
+  box-shadow: 0 10px 28px rgba(7, 212, 220, 0.45);
+}
+
+.alefhane-preview-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.alefhane-preview-label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 6px 10px;
+  background: linear-gradient(to top, rgba(3, 20, 24, 0.95), rgba(3, 20, 24, 0.55), transparent);
+  color: #e5fcfd;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
 /* ================= TELEFON VE MOBİL UYARLAMALARI (CRITICAL FIX) ================= */
 @media (max-width: 860px) {
+  .alefhane-crown-inner {
+    flex-direction: column;
+    text-align: center;
+    padding: 24px 18px;
+  }
+  .alefhane-crown-tags,
+  .alefhane-crown-actions {
+    justify-content: center;
+  }
+  .alefhane-crown-title {
+    font-size: 1.4rem;
+  }
   .site-header {
     position: relative !important;
     top: auto !important;

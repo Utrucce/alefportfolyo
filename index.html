@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
   <meta name="theme-color" content="#07080e">
   <title>ALΣF (ALEF) | Eğitim, Yayın ve Dijital Projeler Portalı</title>
-  <meta name="description" content="Sertan Çubukcu tarafından geliştirilen ALΣF mobil uygulamaları, EğitimYayın Mağazası, Google Play Kitapları, canlı internet platformları, Telegram botları ve Hâl Tercümesi portali.">
+  <meta name="description" content="Sertan Çubukcu tarafından geliştirilen Alefhâne (alefhane.com.tr) öğrenme ve oyun yurdu, ALΣF mobil uygulamaları, Google Play Kitapları, canlı internet platformları, Telegram botları ve Hâl Tercümesi portali.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -65,11 +65,14 @@
 
       <!-- Gezinme Bağlantıları -->
       <nav class="nav-links">
+        <a href="https://www.alefhane.com.tr/" target="_blank" rel="noopener noreferrer" class="nav-alefhane-pill">
+          <span class="nav-alefhane-star">✦</span> Alefhâne
+        </a>
         <a href="#tanitim">Tanıtım</a>
         <a href="#ana-uygulamalar">Uygulamalar</a>
         <a href="#goruntuler">Görüntüler</a>
         <a href="#hal-tercumesi">Hâl Tercümesi</a>
-        <a href="#yayinlar">Kitaplar &amp; Mağaza</a>
+        <a href="#yayinlar">Kitaplar</a>
         <a href="#internet-projeleri">İnternet Projeleri</a>
         <a href="#telegram-ekosistemi">Telegram</a>
         <a href="#iletisim">İletişim</a>
@@ -88,6 +91,47 @@
 
   <main class="container">
 
+    <!-- EN TEPE EFEKTLİ DÖNERLİ IŞIKLI ALEFHÂNE ANA VİTRİNİ -->
+    <section class="alefhane-crown-wrap" id="alefhane-tepe" aria-label="Alefhâne Öğrenme, Sınav Çalışma ile Oyun Yurdu">
+      <div class="alefhane-crown-inner">
+        <div class="alefhane-orb-stage">
+          <div class="alefhane-orbit-ring ring-outer" aria-hidden="true"></div>
+          <div class="alefhane-orbit-ring ring-middle" aria-hidden="true"></div>
+          <div class="alefhane-orbit-ring ring-inner" aria-hidden="true"></div>
+          <img src="assets/alefhane-logo.png" alt="Alefhâne Amblem" class="alefhane-core-logo">
+          <img src="assets/alefhane-pirtil.png" alt="Pırtıl 3B Kılavuz" class="alefhane-pirtil-badge" title="Pırtıl Yapay Us Kılavuzu">
+        </div>
+
+        <div class="alefhane-crown-body">
+          <div class="alefhane-crown-tags">
+            <span class="alefhane-live-pill">
+              <span class="nav-alefhane-star">✦</span> YENİ AMİRAL GEMİSİ • ALEFHANE.COM.TR
+            </span>
+            <span class="badge badge-green" style="margin: 0; font-size: 0.74rem; padding: 3px 10px;">🌍 3B Açık Evren (Cihannüma)</span>
+            <span class="badge" style="margin: 0; font-size: 0.74rem; padding: 3px 10px; border-color: rgba(255, 215, 0, 0.5); color: #ffe57f;">🤖 Pırtıl Yapay Us</span>
+            <span class="badge" style="margin: 0; font-size: 0.74rem; padding: 3px 10px;">🎮 Nil'in Renkleri 2B/3B Oyun</span>
+          </div>
+
+          <h2 class="alefhane-crown-title">
+            <span class="alefhane-highlight">Alefhâne</span> — Sınav Çalışma, Deneme, Öğretim ile Oyun Yurdu
+          </h2>
+
+          <p class="alefhane-crown-desc text-justify">
+            <strong>ÖABT, MEB-AGS, KPSS, EKYS, YKS, ALES, DGS ile TUS</strong> adayları için yaprak çevirmeli süreli denemeler, <strong>Pırtıl</strong> yapay us kılavuzuyla belgeden soru ve bellek yaprağı üretimi, <strong>Cihannüma</strong> üç boyutlu açık evrende eşsüreli bilgi yarışmaları, birebir öğretim duyuruları ve <strong>Nil’in Renkleri</strong> işbirlikli tapınak kurtarma oyununu tek çatıda buluşturan yeni nesil Türkçe öğrenme yurdu.
+          </p>
+
+          <div class="alefhane-crown-actions">
+            <a href="https://www.alefhane.com.tr/" target="_blank" rel="noopener noreferrer" class="btn btn-alefhane-glow">
+              <span class="nav-alefhane-star">✦</span> Alefhâne'ye Giriş Yap (alefhane.com.tr) &rarr;
+            </a>
+            <a href="#alefhane-detay" class="btn btn-outline" style="border-color: rgba(7, 212, 220, 0.5); color: #bdf7f9;">
+              Özellikleri &amp; Ekranları İncele &darr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Giriş (Hero) Bölümü -->
     <section class="hero" id="tanitim">
       <div class="badge">
@@ -102,12 +146,15 @@
 
       <p class="hero-subtitle text-justify">
         Millî Eğitim Bakanlığı Akademi Giriş Sınavı (M<span class="sigma">Σ</span>B - AGS) ve Türkçe ÖABT adayları için
-        titizlikle geliştirilen kapsamlı soru havuzu, deneme sınavları, konu özetleri, <strong>EğitimYayın Mağazası</strong>,
+        titizlikle geliştirilen kapsamlı soru havuzu, deneme sınavları, konu özetleri, <strong>Alefhâne (alefhane.com.tr)</strong> öğrenme ve oyun yurdu,
         <strong>Google Play Kitapları</strong>, <strong>Türk Söylenceler Sözlüğü</strong> dijital kültür portalı, canlı internet platformları, 8 adet etkileşimli Telegram eğitim botu ve
         geliştirilmekte olan yeni nesil Android uygulamalarıyla eksiksiz bir eğitim ekosistemi.
       </p>
 
       <div class="action-bar">
+        <a href="https://www.alefhane.com.tr/" target="_blank" rel="noopener noreferrer" class="btn btn-alefhane-glow">
+          <span class="nav-alefhane-star">✦</span> Alefhâne (alefhane.com.tr)
+        </a>
         <a href="#ana-uygulamalar" class="btn btn-primary">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
           Uygulamalar
@@ -122,7 +169,7 @@
         </a>
         <a href="#yayinlar" class="btn btn-store">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
-          Kitaplar &amp; Mağaza
+          Google Play Kitapları
         </a>
         <a href="https://utrucce.github.io/Turk-Soylenceler-Sozlugu/" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="border-color: #ffd700; box-shadow: 0 4px 22px rgba(255, 215, 0, 0.35);">
           🐺 Türk Söylenceler Sözlüğü
@@ -1463,26 +1510,11 @@
         <div>
           <h2>
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
-            Yayın Mağazası &amp; Google Play Kitapları
+            Google Play Kitapları &amp; Dijital Eserler
           </h2>
           <p class="text-justify">
             Sertan Çubukcu tarafından kaleme alınan lisanslı eğitim yayınları, soru bankaları ve dijital eserler:
           </p>
-        </div>
-      </div>
-
-      <!-- EğitimYayın Mağaza Kartı -->
-      <div class="store-banner">
-        <img src="assets/google_play_developer_logo.jpg" alt="EğitimYayın Logo" class="store-banner-logo">
-        <div style="flex: 1;">
-          <div class="badge badge-green" style="margin-bottom: 6px;"><span class="badge-dot"></span>Resmî Satış &amp; Dağıtım Mağazası</div>
-          <h3 style="font-size: 1.4rem; font-weight: 800; margin: 0 0 8px; color: #fff;">AL<span class="sigma">Σ</span>F | Sertan Çubukcu | EğitimYayın</h3>
-          <p class="text-justify" style="color: var(--text-secondary); margin: 0 0 14px; font-size: 0.94rem;">
-            Türkçe Öğretmenliği ÖABT ve Millî Eğitim Akademisi hazırlık soru bankaları ve özel deneme setleri güvenli satış portalı.
-          </p>
-          <a href="https://egitimyayin.com/magaza.php?slug=alef-sertan-cubukcu" target="_blank" rel="noopener noreferrer" class="btn btn-store">
-            EğitimYayın Mağazasına Git &rarr;
-          </a>
         </div>
       </div>
 
@@ -1581,7 +1613,49 @@
         </div>
       </div>
 
-      <!-- Öne Çıkan Kültür & Mitoloji Portalı: Türk Söylenceler Sözlüğü -->
+      <!-- 1. Öne Çıkan Amiral Gemisi Öğrenme & Oyun Yurdu: Alefhâne (alefhane.com.tr) -->
+      <div id="alefhane-detay" class="store-banner" style="background: linear-gradient(135deg, rgba(7, 212, 220, 0.18) 0%, rgba(168, 85, 247, 0.14) 50%, rgba(8, 25, 36, 0.95) 100%); border: 1.5px solid rgba(7, 212, 220, 0.65); box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6), 0 0 32px rgba(7, 212, 220, 0.28); margin-bottom: 28px; flex-wrap: wrap; align-items: flex-start;">
+        <div class="alefhane-orb-stage" style="width: 140px; height: 140px; margin-top: 6px;">
+          <div class="alefhane-orbit-ring ring-outer" aria-hidden="true"></div>
+          <div class="alefhane-orbit-ring ring-middle" aria-hidden="true"></div>
+          <img src="assets/alefhane-logo.png" alt="Alefhâne Logo" class="alefhane-core-logo" style="width: 92px; height: 92px;">
+          <img src="assets/alefhane-pirtil.png" alt="Pırtıl 3B" class="alefhane-pirtil-badge">
+        </div>
+        <div style="flex: 1; min-width: 260px;">
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;">
+            <span class="badge badge-green" style="margin: 0; font-size: 0.75rem; padding: 3px 10px;"><span class="badge-dot"></span>✓ Yayında • Açık Öğrenme ve Oyun Yurdu</span>
+            <span class="badge" style="margin: 0; font-size: 0.75rem; padding: 3px 10px; border-color: rgba(7, 212, 220, 0.6); color: #7ff0f5;">🏛️ Cihannüma 3B Açık Evren</span>
+            <span class="badge" style="margin: 0; font-size: 0.75rem; padding: 3px 10px; border-color: rgba(255, 215, 0, 0.45); color: #ffe57f;">🤖 Pırtıl Yapay Us Kılavuzu</span>
+            <span class="badge" style="margin: 0; font-size: 0.75rem; padding: 3px 10px;">🎮 Nil'in Renkleri İşbirlikli Oyun</span>
+          </div>
+          <h3 style="font-size: 1.6rem; font-weight: 900; margin: 0 0 6px; color: #fff;">Alefhâne — Sınav Çalışma, Deneme, Öğretim ile Oyun Yurdu</h3>
+          <div style="font-size: 0.85rem; color: #7ff0f5; font-weight: 700; margin-bottom: 10px;">
+            Kurucu &amp; Baş Geliştirici: Sertan Çubukcu • www.alefhane.com.tr
+          </div>
+          <p class="text-justify" style="color: var(--text-secondary); margin: 0 0 14px; font-size: 0.94rem; line-height: 1.7;">
+            Öğretmenler, öğretmen adayları ve öğrenciler için geliştirilen kapsamlı Türkçe öğrenme yurdu. <strong>ÖABT, MEB-AGS, KPSS, EKYS, YKS, ALES, DGS ve TUS</strong> sınavlarına özel yaprak çevirmeli süreli denemeler ve indirilebilir başarı belgeleri, yüklenen ders belgelerinden otomatik özet, bellek yaprağı ve soru üreten <strong>Pırtıl yapay us kılavuzu</strong>, diğer adaylarla üç boyutlu açık şehirde buluşup eşsüreli bilgi yarışmalarına katılabileceğiniz <strong>Cihannüma</strong> meydanı, birebir özel ders ile <strong>Pazaralef</strong> alanı ve tek ya da iki kişi eşsüreli oynanabilen 2B/3B <strong>Nil’in Renkleri</strong> tapınak kurtarma oyununu barındırır.
+          </p>
+
+          <div class="alefhane-previews">
+            <div class="alefhane-preview-thumb" onclick="const m=document.getElementById('lightboxModal'),i=document.getElementById('lightboxImg'),c=document.getElementById('lightboxCaption');if(m&&i){i.src='assets/alefhane-dashboard.jpg';if(c)c.textContent='Alefhâne — Çalışma Masası, Sınav Sayacı ve Tohum Gelişim Paneli';m.classList.add('active');}">
+              <img src="assets/alefhane-dashboard.jpg" alt="Alefhâne Çalışma Masası Görünümü" loading="lazy">
+              <div class="alefhane-preview-label">🔍 Alefhâne Çalışma Masası &amp; Sınav Sayacı</div>
+            </div>
+            <div class="alefhane-preview-thumb" onclick="const m=document.getElementById('lightboxModal'),i=document.getElementById('lightboxImg'),c=document.getElementById('lightboxCaption');if(m&&i){i.src='assets/alefhane-cihannuma.jpg';if(c)c.textContent='Alefhâne Cihannüma — Üç Boyutlu Açık Evren ve Canlı Bilgi Meydanı';m.classList.add('active');}">
+              <img src="assets/alefhane-cihannuma.jpg" alt="Alefhâne Cihannüma 3B Açık Evren" loading="lazy">
+              <div class="alefhane-preview-label">🔍 Cihannüma — 3B Açık Şehir &amp; Bilgi Meydanı</div>
+            </div>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 18px;">
+            <a href="https://www.alefhane.com.tr/" target="_blank" rel="noopener noreferrer" class="btn btn-alefhane-glow" style="padding: 11px 22px; font-size: 0.9rem;">
+              <span class="nav-alefhane-star">✦</span> Alefhâne Yurdunu Ziyaret Et (alefhane.com.tr) &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Öne Çıkan Kültür & Mitoloji Portalı: Türk Söylenceler Sözlüğü -->
       <div class="store-banner" style="background: linear-gradient(135deg, rgba(14, 165, 233, 0.16) 0%, rgba(245, 158, 11, 0.12) 50%, rgba(17, 20, 32, 0.92) 100%); border: 1.5px solid rgba(255, 215, 0, 0.45); box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55), 0 0 25px rgba(14, 165, 233, 0.2); margin-bottom: 28px; flex-wrap: wrap;">
         <img src="assets/turk-soylenceler-bg.jpg" alt="Türk Söylenceler Sözlüğü Görseli" style="width: 150px; height: 150px; border-radius: 18px; object-fit: cover; border: 2px solid rgba(255, 215, 0, 0.65); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6); flex-shrink: 0;">
         <div style="flex: 1; min-width: 260px;">
